@@ -1,0 +1,6 @@
+=== check of claim (ii) only: p = 5, mu0 = 17/100, dropped constraint: yLQ
+  [ii] even: u(.; E=17/100) has 1 zero(s) on (0, 30] (at [0.680245, 0.746254]); V - E > 0 and u u' > 0 beyond: H_even has exactly 1 eigenvalue(s) below 17/100, and 17/100 is not an eigenvalue
+PASS [ii] even: ((H - 17/100)^-1 f, f) = [-0.193588785856894 +/- 2.49e-16] < 0  (f = Q; tail term <= 9.9e-21)
+  [ii] odd: u(.; E=17/100) has 1 zero(s) on (0, 30] (at [2.067602, 2.226431]); V - E > 0 and u u' > 0 beyond: H_odd has exactly 1 eigenvalue(s) below 17/100, and 17/100 is not an eigenvalue
+FAIL [ii] odd sector, constraint dropped: H_odd has 1 eigenvalue(s) below mu0 = 17/100, so (Hv,v) >= mu0 ||v||^2 fails on that sector; certified negative direction v = y Q (odd, so v _|_ Q): (Hv,v)/||v||^2 in [-0.546332740671 +/- 1.48e-13] < 17/100
+RESULT: NOT CERTIFIED (1 failure(s)); first reason: [ii] odd sector, constraint dropped: H_odd has 1 eigenvalue(s) below mu0 = 17/100, so (Hv,v) >= mu0 ||v||^2 fails on that sector; certified negative direction v = y Q (odd, so v _|_ Q): (Hv,v)/||v||^2 in [-0.546332740671 +/- 1.48e-13] < 17/100

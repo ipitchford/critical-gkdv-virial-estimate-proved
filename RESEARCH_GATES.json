@@ -1,0 +1,405 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 24 December 2026 for 0.1.0-candidate from the paper, PRIOR_ART_SEARCH.md (searches of 23 and 24 December 2026), DOWNSTREAM.md and the record of the internal audit and the AI-assisted adversarial review of 23-24 December 2026. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1(iv)(a)-(b): Proposition 4 of Martel and Merle (J. Math. Pures Appl. 2000) holds as printed: H_MM(w,w) >= (1/10)(Lw,w) for every w in H^1 with (w,Q) = (w,yLambdaQ) = 0; the numerical inequalities (176)-(178) of their Appendix C hold, with H~(Q^3,Q^3) in [-13.0593554224864 +/- 3.2e-14], (Q^3,Q)^2/H~(Q^3,Q^3) in [-0.689161119277240 +/- 6.2e-17] < (phi_1,Q) in [-0.485571267160231 +/- 3.9e-16] < 0 and (phi_2,yLambdaQ) in [-0.25437259848206 +/- 5.1e-15] < 0",
+   "unit": "statement",
+   "paperLocation": "Section 2, Theorem 1(iv)(a)-(b), Table 4; proof in Section 5.10; PROOFS.md section 13",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "works citing [MM00]: OpenAlex cites:W2065262579, 178 records (131 with an abstract); titles and abstracts searched for computer-assisted, interval or ball arithmetic, rigorous or validated numerics and certification; the 2 matches examined further and the 47 records without an abstract screened by title (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "keyword searches of the arXiv API, OpenAlex (title, abstract and full-text index), Zenodo and the Hexagon search index for \"gKdV\", \"KdV soliton computer-assisted\", \"critical generalized Korteweg\", \"Liouville theorem critical generalized Korteweg\" and \"virial quadratic form\"; 317 distinct titles screened, 112 checked against the criterion, 10 examined by abstract (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub repository and code search (gh search repos and gh search code), twelve requests with a positive control (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    }
+   ],
+   "closestPriorWork": "Martel and Merle 2000, Appendix C, Lemmas 26 and 28 (the sign conditions (177) and (178) checked numerically, approximate values -0.689, -0.485 and -0.255)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "a proof without the numerical step was not found in the prior-art searches of 23-24 December 2026 (a negative search of limited scope is not proof of novelty); no priority claim; the inequalities were known numerically (MM00, pp. 380 and 414-416)"
+  },
+  {
+   "claim": "Theorem 1(iii): (Hv,v) >= (1020/39547)|v|^2_{H^1} for v orthogonal to Q and yLambdaQ, and Lemma A.2 of Martel, Merle and Raphael (Acta Math. 2014) as printed with mu = 29/2000: (Hv,v) >= mu|v|^2_{H^1} - mu^-1 (v,yLambdaQ)^2 - mu^-1 (v,Q)^2 for every v in H^1",
+   "unit": "statement",
+   "paperLocation": "Section 2, Theorem 1(iii) and Remarks 2.2-2.3; proof in Section 5.9; PROOFS.md sections 8, 9 and 11",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "works citing [MM00]: OpenAlex cites:W2065262579, 178 records (131 with an abstract); titles and abstracts searched for computer-assisted, interval or ball arithmetic, rigorous or validated numerics and certification; the 2 matches examined further and the 47 records without an abstract screened by title (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "keyword searches of the arXiv API, OpenAlex (title, abstract and full-text index), Zenodo and the Hexagon search index for \"gKdV\", \"KdV soliton computer-assisted\", \"critical generalized Korteweg\", \"Liouville theorem critical generalized Korteweg\" and \"virial quadratic form\"; 317 distinct titles screened, 112 checked against the criterion, 10 examined by abstract (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub repository and code search (gh search repos and gh search code), twelve requests with a positive control (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    }
+   ],
+   "closestPriorWork": "Martel, Merle and Raphael 2014, Lemma A.2 (stated with a reference to MM00 Proposition 4, without a separate proof); Martel and Merle, Ann. of Math. 2002, p. 249 (the H^1 coercivity and a penalised variant, recalled from MM00)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "a proof with explicit constants and without the numerical step was not found in the prior-art searches of 23-24 December 2026 (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Theorem 1(ii) and (iv)(d), Remark 2.1: (Hv,v) >= (17/100)||v||^2 on {Q, yLambdaQ}^perp with best constant in [0.1737822113, 0.1737822114); the sharp constant kappa* in place of 1/10 in Proposition 4 lies in [0.1664369768, 0.1664369769); H_MM(w,w) >= (17/200)||w||^2, an explicit value of the constant rho of the remark after MM00 Proposition 4",
+   "unit": "statement",
+   "paperLocation": "Section 2, Theorem 1(ii) and (iv)(d), Remark 2.1; proofs in Sections 5.9-5.10; PROOFS.md sections 6 and 13.7",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "works citing [MM00]: OpenAlex cites:W2065262579, 178 records (131 with an abstract); titles and abstracts searched for computer-assisted, interval or ball arithmetic, rigorous or validated numerics and certification; the 2 matches examined further and the 47 records without an abstract screened by title (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "keyword searches of the arXiv API, OpenAlex (title, abstract and full-text index), Zenodo and the Hexagon search index for \"gKdV\", \"KdV soliton computer-assisted\", \"critical generalized Korteweg\", \"Liouville theorem critical generalized Korteweg\" and \"virial quadratic form\"; 317 distinct titles screened, 112 checked against the criterion, 10 examined by abstract (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub repository and code search (gh search repos and gh search code), twelve requests with a positive control (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    }
+   ],
+   "closestPriorWork": "Martel and Merle 2000, the remark after Proposition 4 (a constant rho > 0 stated without a value)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "explicit and sharp constants were not found in the prior-art searches of 23-24 December 2026 (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Theorem 1(i) and (iv)(c): sigma_ess(H) = [1, inf), H has exactly two negative eigenvalues, both simple, enclosed in (-10.620154697334, -10.620154697314) and (-0.886516784252, -0.886516784232), and 0 is not an eigenvalue; sigma_ess(L~_1) = [2/5, inf), L~_1 has exactly two negative eigenvalues, enclosed in (-4.6344179980064, -4.6344179979984) and (-0.46660148093, -0.466601480922), and 0 is not an eigenvalue",
+   "unit": "statement",
+   "paperLocation": "Section 2, Theorem 1(i) and (iv)(c); Lemmas 1-3 and 7; Sections 5.9-5.10",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "works citing [MM00]: OpenAlex cites:W2065262579, 178 records (131 with an abstract); titles and abstracts searched for computer-assisted, interval or ball arithmetic, rigorous or validated numerics and certification; the 2 matches examined further and the 47 records without an abstract screened by title (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "keyword searches of the arXiv API, OpenAlex (title, abstract and full-text index), Zenodo and the Hexagon search index for \"gKdV\", \"KdV soliton computer-assisted\", \"critical generalized Korteweg\", \"Liouville theorem critical generalized Korteweg\" and \"virial quadratic form\"; 317 distinct titles screened, 112 checked against the criterion, 10 examined by abstract (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub repository and code search (gh search repos and gh search code), twelve requests with a positive control (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    }
+   ],
+   "closestPriorWork": "Martel and Merle 2000, Lemmas 23-25 (an analytic proof that L~_1 has two negative eigenvalues and trivial kernel)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the count for L~_1 is proved analytically in MM00 Lemmas 23-25; the route here does not use those lemmas, and the certified enclosures are the contribution; not found in the prior-art searches of 23-24 December 2026 (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Section 3 and Table 1: the published proofs that use the estimate, traced link by link with page references: C1-C10 (the numerical step is replaced; other steps not re-checked), R1-R5 (one routine step written out neither in the cited paper nor here), N1-N4 (not listed or not claimed); with two readings of printed text: a misprint in the display of MM00 Lemma 12 (Remark 2.4) and the sign of Dodson-Gavrus (7.16), read as a slip (item C7)",
+   "unit": "identification",
+   "paperLocation": "Section 3, Table 1, Remark 2.4; DOWNSTREAM.md",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "the 143 works that OpenAlex lists as citing MMR14 (W2039872729) and the 146 citing Martel-Merle, Ann. of Math. 2002 (W2040490308), as recorded in DOWNSTREAM.md (selection, works screened and not selected)",
+     "query": "published proofs that use MM00 Proposition 4, its H^1 form or MMR14 Lemma A.2"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "works citing [MM00]: OpenAlex cites:W2065262579, 178 records (131 with an abstract); titles and abstracts searched for computer-assisted, interval or ball arithmetic, rigorous or validated numerics and certification; the 2 matches examined further and the 47 records without an abstract screened by title (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "published proofs that use the estimate, among the works citing MM00"
+    }
+   ],
+   "closestPriorWork": "The cited papers themselves, which name MM00 Proposition 4 or MMR14 Lemma A.2 where they use the estimate (for example MMR14 p. 8 and Lemma A.2, MP24 Lemma 5.2, Man26 Proposition A.1)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "each use is cited in the paper concerned; the chains with page references and the scope of each consequence are the contribution; worded neutrally; no priority claim"
+  },
+  {
+   "claim": "Method: parity reduction to half-line Sturm-Liouville problems, eigenvalue counting by zeros of validated solutions, Weinstein criterion with scalars (A^-1 f, f) computed from forced initial value problems and rigorous tails, interval branch-and-bound for the potential, validated Taylor integration (order 26, 128 bits) in python-flint arb; positive and negative controls and independent floating-point cross-checks",
+   "unit": "method",
+   "paperLocation": "Sections 4-8 (method, proofs, computation, controls, cross-checks); PROOFS.md",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "works citing [MM00]: OpenAlex cites:W2065262579, 178 records (131 with an abstract); titles and abstracts searched for computer-assisted, interval or ball arithmetic, rigorous or validated numerics and certification; the 2 matches examined further and the 47 records without an abstract screened by title (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "keyword searches of the arXiv API, OpenAlex (title, abstract and full-text index), Zenodo and the Hexagon search index for \"gKdV\", \"KdV soliton computer-assisted\", \"critical generalized Korteweg\", \"Liouville theorem critical generalized Korteweg\" and \"virial quadratic form\"; 317 distinct titles screened, 112 checked against the criterion, 10 examined by abstract (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub repository and code search (gh search repos and gh search code), twelve requests with a positive control (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "a proof of MM00 Proposition 4, of its sign conditions (177)-(178), or of MMR14 Lemma A.2 without a floating-point step"
+    }
+   ],
+   "closestPriorWork": "Weinstein 1985 (the criterion); Nedialkov, Jackson and Corliss 1999 (validated ODE integration); Bozgan, Ghoul, Masmoudi and Yang, arXiv:2406.06568 (interval arithmetic for the inputs of a virial argument, 2D Zakharov-Kuznetsov); Holmer and Malik, arXiv:2611.40174 (exact polynomial certificate for a dual virial estimate, 1D gray solitons); the earlier releases doi:10.5281/zenodo.25575538 and doi:10.5281/zenodo.25582486 (ball-arithmetic certificates of spectral properties for NLS and Zakharov-Kuznetsov)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "computer-assisted proofs of spectral inputs for non-explicit operators have precedents (cited); the certificates for these operators and constraints are the contribution"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Y. Martel and F. Merle, A Liouville theorem for the critical generalized Korteweg-de Vries equation, J. Math. Pures Appl. 79 (2000) 339-425",
+   "usedFor": "the statement proved (Proposition 4 and (176)-(178)), Remarks 2.1 and 2.4, item N1",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: journal version): Lemma 12 (pp. 374-375), Proposition 4 and the outline of its proof (p. 380), Section 6 (p. 381), Appendix C, Lemmas 23-28 (pp. 414-416), pp. 345 and 373",
+   "evidenceLocator": "https://doi.org/10.1016/S0021-7824(00)00159-8",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Martel and F. Merle, Stability of blow-up profile and lower bounds for blow-up rate for the critical generalized KdV equation, Ann. of Math. 155 (2002) 235-280",
+   "usedFor": "item C1",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:math/0405229v1, journal pagination): Theorems 1-2 (pp. 237-238, 240), the coercivity and its penalised variant (p. 249), Proposition 2 (p. 248) and Appendix A, (43) and Proposition 5 (p. 259), Proposition 6 (p. 263)",
+   "evidenceLocator": "https://arxiv.org/abs/math/0405229",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Martel, F. Merle and P. Raphael, Blow up for the critical generalized Korteweg-de Vries equation. I: Dynamics near the soliton, Acta Math. 212 (2014) 59-140",
+   "usedFor": "the statement proved (Lemma A.2), item C2",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1204.4625v1): Lemma A.2 (p. 63) and the localisation (pp. 63-64), Lemma 3.4 (p. 27), Proposition 3.1 (p. 20), Proposition 4.1 (p. 36), Sections 5-6, p. 8",
+   "evidenceLocator": "https://arxiv.org/abs/1204.4625",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Martel and D. Pilod, Continuum of finite point blowup rates for the critical generalized Korteweg-de Vries equation, preprint (2026)",
+   "usedFor": "item C3",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:2601.20801v1): Theorem 1.1 (p. 5), Lemma 6.1 (p. 69), Propositions 6.1 and 5.1, Lemma 6.3",
+   "evidenceLocator": "https://arxiv.org/abs/2601.20801",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Martel, F. Merle and P. Raphael, Blow up for the critical gKdV equation III: exotic regimes, Ann. Sc. Norm. Super. Pisa Cl. Sci. (2015) 575-631",
+   "usedFor": "item C4",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1209.2510v1): Theorem 1.1 (p. 3), Lemma B.1 (p. 35), Lemma 3.3 (p. 19; proof pp. 29-35), Proposition 3.1 (p. 16), p. 22",
+   "evidenceLocator": "https://arxiv.org/abs/1209.2510",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "Y. Martel and D. Pilod, Finite point blowup for the critical generalized Korteweg-de Vries equation, Ann. Sc. Norm. Super. Pisa Cl. Sci. (2024) 371-425",
+   "usedFor": "item C5",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:2107.00268v1): Theorem 1 (p. 4), Lemma 5.2 (p. 31), Proposition 5.1 (p. 28), Proposition 4.1 and Lemma 5.4 (p. 37), Section 6",
+   "evidenceLocator": "https://arxiv.org/abs/2107.00268",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "V. Combet and Y. Martel, Construction of multibubble solutions for the critical gKdV equation, SIAM J. Math. Anal. 50 (2018) 3715-3790",
+   "usedFor": "item C6",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1706.09870v1): Theorem 1.1 (p. 2), conditions (3.9) and Proposition 3.2 (p. 44), Lemma 3.4(ii) (p. 49) and p. 53, (3.18), Proposition 3.1 and p. 64, pp. 7-8",
+   "evidenceLocator": "https://arxiv.org/abs/1706.09870",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "B. Dodson and C. Gavrus, Instability of the soliton for the focusing, mass-critical generalized KdV equation, Discrete Contin. Dyn. Syst. 42 (2022)",
+   "usedFor": "item C7",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:2012.00929v1, page images): Theorem 1.5 (p. 3), Theorem 1.7 (p. 4) and its proof (pp. 29-30), (7.14)-(7.27)",
+   "evidenceLocator": "https://arxiv.org/abs/2012.00929",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "N. Manatova, Full range of infinite point blow-up exponents for the critical generalized KdV equation, Trans. Amer. Math. Soc. (2026)",
+   "usedFor": "items C8 and C10",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:2511.13538v2): Theorem I.1 (p. 3), Proposition A.1 (p. 41) and Appendix A, Lemma IV.2 (p. 28), Proposition IV.1 (p. 25), pp. 35 and 40",
+   "evidenceLocator": "https://arxiv.org/abs/2511.13538",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "Y. Martel and D. Pilod, Full family of flattening solitary waves for the critical generalized KdV equation, Comm. Math. Phys. 378 (2020) 1011-1080",
+   "usedFor": "item C9",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1903.10756v1): Theorem 1.1 (p. 3), Theorem 5.2 (p. 51), Lemma 4.2 (p. 40), Proposition 4.1 (p. 37), Proposition 5.1 (p. 48)",
+   "evidenceLocator": "https://arxiv.org/abs/1903.10756",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "V. Combet and Y. Martel, Sharp asymptotics for the minimal mass blow up solution of the critical gKdV equation, Bull. Sci. Math. 141 (2017) 20-103",
+   "usedFor": "items C9 and N4",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1602.03519v1): Lemma 3.5 (p. 27), Theorems 1.2-1.3, p. 47",
+   "evidenceLocator": "https://arxiv.org/abs/1602.03519",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "N. Manatova, Slowly travelling infinite point blow-up for the critical generalized KdV equation, preprint (2026)",
+   "usedFor": "item C10",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:2608.06585v2): Theorem I.1 (pp. 3 and 29), Lemma IV.4 (p. 23), Propositions IV.1 and IV.3 (pp. 20-22), Proposition V.1 (p. 27)",
+   "evidenceLocator": "https://arxiv.org/abs/2608.06585",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "Y. Martel, F. Merle, K. Nakanishi and P. Raphael, Codimension one threshold manifold for the critical gKdV equation, Comm. Math. Phys. 342 (2016) 1075-1106",
+   "usedFor": "item R1",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1502.04594v1): Theorem 1.5 (p. 3), estimate (3.27) (pp. 20-21)",
+   "evidenceLocator": "https://arxiv.org/abs/1502.04594",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Lan, Stable self-similar blow-up dynamics for slightly L^2-supercritical generalized KdV equations, Comm. Math. Phys. 345 (2016) 223-269",
+   "usedFor": "items R2 and R5",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1503.02712v3): Theorem 1.1 (p. 3), Lemma 5.4 (p. 23), Section 5",
+   "evidenceLocator": "https://arxiv.org/abs/1503.02712",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Lan, On asymptotic dynamics for L^2 critical generalized KdV equations with a saturated perturbation, Anal. PDE 12 (2019) 43-112",
+   "usedFor": "items R3 and R4",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1609.05146v3): Theorems 1.3-1.4 (pp. 5-6), Lemma 3.5 (p. 28), Proposition 3.1 (p. 23), Proposition 4.2 (p. 39)",
+   "evidenceLocator": "https://arxiv.org/abs/1609.05146",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "Y. Lan, On continuation properties after blow-up time for L^2-critical gKdV equations, Rev. Mat. Iberoam. 36 (2020) 957-984",
+   "usedFor": "item R4",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1709.09535v2): Theorem 1.8 (p. 6), Proposition 2.7 and Lemma 2.8 (pp. 12-13)",
+   "evidenceLocator": "https://arxiv.org/abs/1709.09535",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "Y. Lan, Blow-up solutions for L^2 supercritical gKdV equations with exactly k blow-up points, Nonlinearity 30 (2017) 3203-3240",
+   "usedFor": "item R5",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1602.08617v4): Theorem 1.5 (p. 5), Propositions 2.15-2.16 (pp. 21-22), (2.56), Proposition 3.4 (p. 29)",
+   "evidenceLocator": "https://arxiv.org/abs/1602.08617",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "Y. Martel, F. Merle and P. Raphael, Blow up for the critical gKdV equation. II: Minimal mass dynamics, J. Eur. Math. Soc. 17 (2015) 1855-1925",
+   "usedFor": "item N2",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:1204.4624v2): Theorems 1.3-1.4 and Corollary 1.5 (p. 3), p. 35",
+   "evidenceLocator": "https://arxiv.org/abs/1204.4624",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Y. Martel and F. Merle, Asymptotic stability of solitons of the gKdV equations with general nonlinearity, Math. Ann. 341 (2008) 391-427",
+   "usedFor": "item N1 (the later proof of the linear Liouville property reported there)",
+   "readWhat": "passages read for the dependency map (DOWNSTREAM.md; version: arXiv:0706.1174v2): pp. 3, 7 and 14",
+   "evidenceLocator": "https://arxiv.org/abs/0706.1174",
+   "date": "2026-12-23"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The proof relies on the correctness of the arb ball arithmetic (FLINT 3.6.0 through python-flint 0.9.0) and of the code that implements the lemmas; there is no formal verification in a proof assistant",
+   "closingQuestion": "Could an implementation error give a wrong certified sign or count?",
+   "triedOrSearched": "positive controls against exact values (norms, eigenvalues -8 and 0 of L, (L^-1 Q, Q) = 0, the closed forms of (176)-(177)), five negative controls that fail as required, two independent floating-point cross-checks by Fourier collocation, an independent finite-difference computation in the internal audit (not in the package) agreeing to about 1e-10, and AI-assisted adversarial review",
+   "estimatedCost": "formal verification of the certificate code; several weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external effort",
+   "whyNotClosedNow": "outside this release"
+  },
+  {
+   "limitation": "The constants are not optimised: mu = 29/2000 in part (iii) is limited by the interpolation through the bound V >= -16.6, while the sharp L^2 constant is about 0.17378",
+   "closingQuestion": "Can the constant of the H^1 and penalised forms be improved?",
+   "triedOrSearched": "the sharp constants mu* and kappa* are bracketed (Theorem 1(ii) and (iv)(d))",
+   "estimatedCost": "a finer interpolation or a direct certificate of the H^1 form; about a day",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "the published applications use only a positive constant",
+   "whyNotClosedNow": "not needed for any stated use"
+  },
+  {
+   "limitation": "Only the numerical step of the published proofs of Section 3 is replaced; their other steps are analytic and were not re-checked",
+   "closingQuestion": "Do the cited proofs use any further numerical input?",
+   "triedOrSearched": "DOWNSTREAM.md: each chain read link by link with page references; apart from MM00 Appendix C, no proof in the texts of the items uses a numerical check",
+   "estimatedCost": "a complete audit of fifteen papers",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the scope of the estimate, which is proved here",
+   "whyNotClosedNow": "a re-audit of published arguments is a separate project"
+  },
+  {
+   "limitation": "For items R1-R5 one routine step is written out neither in the cited paper nor here (a localisation with penalty terms, a perturbation from p = 5, a change of orthogonality conditions)",
+   "closingQuestion": "Can the routine steps be written out?",
+   "triedOrSearched": "each step is named in Section 3 and DOWNSTREAM.md, with the argument it would adapt",
+   "estimatedCost": "a few pages of analysis for each step",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 3 as not written out",
+   "whyNotClosedNow": "outside this release"
+  },
+  {
+   "limitation": "The use in C6 of constants of the minimal-mass profile taken from MMR15 and CM17 was not traced",
+   "closingQuestion": "Does C6 need results of MMR15 or CM17 that are not claimed here (items N2 and N4)?",
+   "triedOrSearched": "CM18 pp. 7-8 read; recorded in Section 3, item C6",
+   "estimatedCost": "reading the relevant parts of MMR15 and CM17 against CM18; several hours",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as not traced in Section 3 and Section 9",
+   "whyNotClosedNow": "outside this release"
+  },
+  {
+   "limitation": "The texts of Martel (SIAM J. Math. Anal. 2006) and of Martel-Merle (J. Amer. Math. Soc. 2002; Duke Math. J. 2002) were not consulted",
+   "closingQuestion": "Do these papers use the estimate or prove the linear Liouville property another way?",
+   "triedOrSearched": "their abstracts and the report in Martel-Merle (Math. Ann. 2008, pp. 3, 7 and 14) were read; items N1 and N3 are therefore not listed or not claimed",
+   "estimatedCost": "consulting the three journal texts",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not needed for the theorem; the affected items are not claimed",
+   "whyNotClosedNow": "outside this release"
+  },
+  {
+   "limitation": "The quantities reported only in floating point (Section 8: the next eigenvalue of H, about 1.0047, and the compressed bottom of B, about 0.08899) are not certified",
+   "closingQuestion": "Is any claim based on them?",
+   "triedOrSearched": "Section 8 marks them as not certified and not used",
+   "estimatedCost": "a further certificate; not needed",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not used by any claim",
+   "whyNotClosedNow": "outside the theorem"
+  },
+  {
+   "limitation": "Standard spectral facts are used: Weyl's theorem for the essential spectrum and Sturm oscillation for the eigenvalue count",
+   "closingQuestion": "Does any step need more than cited classical results?",
+   "triedOrSearched": "Lemmas 1-4 give the reductions with proofs; Weyl's theorem is cited from Teschl 2014, and the criterion of Lemma 4 is that of Weinstein 1985, proved in Section 5",
+   "estimatedCost": "none: classical published results",
+   "cheap": false,
+   "decision": "CLOSED"
+  },
+  {
+   "limitation": "Not peer reviewed; the written proofs have not been refereed by specialists",
+   "closingQuestion": "Can a specialist confirm the reduction and the certificates?",
+   "triedOrSearched": "an AI-assisted internal audit (23 December 2026) and AI-assisted adversarial review (two full rounds and a targeted check of one passage on 24 December 2026, the last returning PASS), with every finding applied",
+   "estimatedCost": "external refereeing",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external effort",
+   "whyNotClosedNow": "outside this release"
+  }
+ ],
+ "review": {
+  "kind": "AI-assisted internal audit and AI-assisted adversarial review (not peer review)",
+  "date": "2026-12-24",
+  "rounds": [
+   "Internal audit (AI-assisted), 23 December 2026, about 23:25 UTC, of parts (i)-(iii): replay of the certificate, a hand check of each lemma of PROOFS.md, the code read against the proofs, and an independent finite-difference computation (not in the package) agreeing with the certified values to about 1e-10; part (iv) was certified afterwards and replayed on 24 December",
+   "Round 1 (24 December 2026, from 00:32 UTC), covering all four parts: overall fail (a potential enclosure printed more narrowly than certified, two written analytic details to complete, downstream scope and wording); all fixed before round 2",
+   "Round 2 (from 01:30 UTC): overall pass, with five required fixes (the sign reading in Dodson-Gavrus, two wording items, a Lipschitz-bound step, a heading); all made, and the replays rerun on three platforms",
+   "Targeted check of the C7 (Dodson-Gavrus) passage (from 01:51 UTC): the integration by parts, the bound (7.21) and the use of part (iii) confirmed; it required one wording fix (the discussion of the (7.20) misprint), which was made",
+   "Confirmation check of that fix (from 01:54 UTC): overall pass, no further fix required"
+  ]
+ },
+ "extensionScout": {
+  "by": "research lead (AI-assisted), with AI-assisted adversarial review",
+  "date": "2026-12-24",
+  "proposals": [
+   "prove Proposition 4 of MM00 exactly as printed, with (176)-(178), not only the H^1 and penalised forms",
+   "bracket the sharp constant kappa* in place of 1/10",
+   "make every constant explicit (17/100, 1020/39547, 29/2000)",
+   "trace every published proof that uses the estimate, beyond the first three papers",
+   "write out the routine steps of R1-R5"
+  ],
+  "actions": [
+   "done: Theorem 1(iv)(a)-(c), certified on 24 December 2026 by a route that does not use MM00 Lemmas 23-25",
+   "done: Theorem 1(iv)(d)",
+   "done: Theorem 1(ii)-(iii) and Remarks 2.1-2.2",
+   "done: Section 3 and DOWNSTREAM.md (C1-C10, R1-R5, N1-N4), from the works citing MMR14 and the 2002 Annals paper",
+   "not done: stated in Sections 3 and 9 as not written out"
+  ]
+ }
+}

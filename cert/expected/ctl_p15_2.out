@@ -1,0 +1,6 @@
+=== check of claim (ii) only: p = 15/2, mu0 = 0, dropped constraint: None
+  [ii] even: u(.; E=0) has 1 zero(s) on (0, 30] (at [0.433891, 0.477183]); V - E > 0 and u u' > 0 beyond: H_even has exactly 1 eigenvalue(s) below 0, and 0 is not an eigenvalue
+FAIL [ii] even: ((H - 0)^-1 f, f) = [0.00142893149793865 +/- 3.97e-18] > 0 (f = Q) with exactly one eigenvalue below mu0: by PROOFS Lemma 4(b) there is v in the even sector, v _|_ Q, with (Hv, v) < 0 ||v||^2; the bound fails for mu0 = 0
+  [ii] odd: u(.; E=0) has 1 zero(s) on (0, 30] (at [1.827554, 1.947335]); V - E > 0 and u u' > 0 beyond: H_odd has exactly 1 eigenvalue(s) below 0, and 0 is not an eigenvalue
+FAIL [ii] odd: ((H - 0)^-1 f, f) = [0.012458126244359 +/- 4.58e-16] > 0 (f = y Lambda Q) with exactly one eigenvalue below mu0: by PROOFS Lemma 4(b) there is v in the odd sector, v _|_ y Lambda Q, with (Hv, v) < 0 ||v||^2; the bound fails for mu0 = 0
+RESULT: NOT CERTIFIED (2 failure(s)); first reason: [ii] even: ((H - 0)^-1 f, f) = [0.00142893149793865 +/- 3.97e-18] > 0 (f = Q) with exactly one eigenvalue below mu0: by PROOFS Lemma 4(b) there is v in the even sector, v _|_ Q, with (Hv, v) < 0 ||v||^2; the bound fails for mu0 = 0

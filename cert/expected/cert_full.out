@@ -1,0 +1,34 @@
+=== gKdV virial coercivity certificate: p = 5, mu0 = 17/100; arb prec 128 bits, Taylor order 26, cut-offs R = 30 (scalars), 30 (integrals)
+PASS control: ||Q||^2 = sqrt(3) pi/2 (enclosures overlap)
+PASS control: ||Q'||^2 = ||Q||^2 / 2 (enclosures overlap)
+PASS control: (HQ, Q) = -10 ||Q||^2 (enclosures overlap)
+PASS control: T(0.7) = tanh(2y), T' = 2(1 - T^2) (enclosures overlap)
+PASS control: Q(0.7) = 3^(1/4) sech^(1/2)(2y), Q' = -TQ (enclosures overlap)
+PASS control: T(30) = tanh(2y), T' = 2(1 - T^2) (enclosures overlap)
+PASS control: Q(30) = 3^(1/4) sech^(1/2)(2y), Q' = -TQ (enclosures overlap)
+  integrals (whole line): ||Q||^2 = [2.72069904635133 +/- 3.23e-15], ||Q'||^2 = [1.36034952317566 +/- 3.39e-15], ||HQ||^2 = [306.871214696706 +/- 2.56e-13], (HQ,Q) = [-27.2069904635133 +/- 3.23e-14]
+  integrals (whole line): ||yLQ||^2 = [3.00765994466029 +/- 1.88e-15], ||(yLQ)'||^2 = [1.45311753014368 +/- 2.04e-15], ||H yLQ||^2 = [57.856028759928 +/- 8.56e-13], (H yLQ, yLQ) = [6.21816965806646 +/- 4.49e-15]
+  integrals (whole line): ||yQ||^2 = [1.67826395511929 +/- 2.23e-15], (H yQ, yQ) = [-0.916890546169923 +/- 2.51e-16]
+PASS control: L_even counts at -8 -+ 1e-6 are 0, 1: exact eigenvalue -8 detected
+PASS control: L_odd counts at 0 -+ 1e-6 are 0, 1: exact eigenvalue 0 detected
+PASS control: (L^-1 Q, Q) in [+/- 3.38e-20] contains the exact value 0; g(0) in [-0.32901850323812311520 +/- 4.96e-21] overlaps -3^(1/4)/4
+PASS potential: sup_y (1 - V(y)) in [17.603459963, 17.603460064] (100834 bisections); hence V >= 1 - 35207/2000 = -33207/2000 on R
+--- claim (i): spectrum below 0, sector by sector
+PASS [i] even: u(.;0) has exactly 1 zero on (0, 30] and grows beyond: H_even has exactly one negative eigenvalue and 0 is not an eigenvalue
+  [i] even: Weinstein scalar at 0: (H^-1 f, f) = [-0.201743176535348 +/- 1.98e-16]
+PASS [i] odd: u(.;0) has exactly 1 zero on (0, 30] and grows beyond: H_odd has exactly one negative eigenvalue and 0 is not an eigenvalue
+  [i] odd: Weinstein scalar at 0: (H^-1 f, f) = [-0.278922701243274 +/- 5.54e-16]
+PASS [i] even: count(-5310077348667/500000000000) = 0 (to y=7.73697), count(-5310077348657/500000000000) = 1 (to y=8.01435): the negative eigenvalue of H_even lies in (-10.620154697334, -10.620154697314)
+PASS [i] odd: count(-221629196063/250000000000) = 0 (to y=17.9995), count(-110814598029/125000000000) = 1 (to y=17.9995): the negative eigenvalue of H_odd lies in (-0.886516784252, -0.886516784232)
+--- claim (ii): (Hv, v) >= mu0 ||v||^2 on {Q, y Lambda Q}^perp with mu0 = 17/100
+  [ii] even: u(.; E=17/100) has 1 zero(s) on (0, 30] (at [0.680245, 0.746254]); V - E > 0 and u u' > 0 beyond: H_even has exactly 1 eigenvalue(s) below 17/100, and 17/100 is not an eigenvalue
+PASS [ii] even: ((H - 17/100)^-1 f, f) = [-0.193588785856894 +/- 2.49e-16] < 0  (f = Q; tail term <= 9.9e-21)
+  [ii] odd: u(.; E=17/100) has 1 zero(s) on (0, 30] (at [2.067602, 2.226431]); V - E > 0 and u u' > 0 beyond: H_odd has exactly 1 eigenvalue(s) below 17/100, and 17/100 is not an eigenvalue
+PASS [ii] odd: ((H - 17/100)^-1 f, f) = [-0.005665905715786 +/- 5.75e-16] < 0  (f = y Lambda Q; tail term <= 1.5e-16)
+PASS [ii] both sectors: (Hv, v) >= 17/100 ||v||^2 for all v in H^1 with (v,Q) = (v,yLQ) = 0
+--- sharp constant: bracket of inf{(Hv,v)/||v||^2 : v _|_ Q, y Lambda Q}
+PASS sharp: odd F(1737822113/10000000000) = [-1.09929e-10 +/- 6.26e-16] < 0, odd F(868911057/5000000000) = [3.9721e-11 +/- 5.59e-16] > 0, even F(868911057/5000000000) = [-0.1933972162 +/- 2.48e-11] < 0 (one eigenvalue below each energy): the best constant mu* lies in [0.1737822113, 0.1737822114)
+--- claim (iii): MMR Lemma A.2 constants
+PASS [iii] H^1 form: (Hv,v) >= mu1 (||v'||^2 + ||v||^2) on {Q, yLQ}^perp with mu1 = 3 mu0/(3 + mu0 + M) = [0.02579209548 +/- 1.33e-12], M = 33207/2000
+PASS [iii] general v: eps = 731/10000, theta = 11/1000: m = [0.01470149442 +/- 4.36e-12], mu2 = [0.01454153751 +/- 1.73e-12], K1 = [68.72810731 +/- 4.94e-9], K2 = [68.02362474 +/- 2.68e-9]; MMR Lemma A.2 holds with mu = 29/2000
+RESULT: CERTIFIED (all checks pass)

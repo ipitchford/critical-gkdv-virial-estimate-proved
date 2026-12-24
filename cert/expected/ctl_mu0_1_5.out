@@ -1,0 +1,6 @@
+=== check of claim (ii) only: p = 5, mu0 = 1/5, dropped constraint: None
+  [ii] even: u(.; E=1/5) has 1 zero(s) on (0, 30] (at [0.680177, 0.746179]); V - E > 0 and u u' > 0 beyond: H_even has exactly 1 eigenvalue(s) below 1/5, and 1/5 is not an eigenvalue
+PASS [ii] even: ((H - 1/5)^-1 f, f) = [-0.192054873192219 +/- 1.96e-16] < 0  (f = Q; tail term <= 1.3e-20)
+  [ii] odd: u(.; E=1/5) has 1 zero(s) on (0, 30] (at [2.066983, 2.225662]); V - E > 0 and u u' > 0 beyond: H_odd has exactly 1 eigenvalue(s) below 1/5, and 1/5 is not an eigenvalue
+FAIL [ii] odd: ((H - 1/5)^-1 f, f) = [0.03897860065927 +/- 3.19e-15] > 0 (f = y Lambda Q) with exactly one eigenvalue below mu0: by PROOFS Lemma 4(b) there is v in the odd sector, v _|_ y Lambda Q, with (Hv, v) < 1/5 ||v||^2; the bound fails for mu0 = 1/5
+RESULT: NOT CERTIFIED (1 failure(s)); first reason: [ii] odd: ((H - 1/5)^-1 f, f) = [0.03897860065927 +/- 3.19e-15] > 0 (f = y Lambda Q) with exactly one eigenvalue below mu0: by PROOFS Lemma 4(b) there is v in the odd sector, v _|_ y Lambda Q, with (Hv, v) < 1/5 ||v||^2; the bound fails for mu0 = 1/5

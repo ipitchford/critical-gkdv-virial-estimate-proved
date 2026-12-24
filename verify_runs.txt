@@ -1,0 +1,24 @@
+# Runs executed by verify.sh.  One run per line, whitespace-separated columns:
+#   name    folder (holds the scripts and expected/)    expect (ok = exit 0, fail = nonzero exit)
+#   modes   (comma list of quick, full)    json (output file relative to the folder, '-' if none)
+#   command (script and arguments; run as  $PYTHON -I -O <command>  inside a copy of the folder)
+# Reference outputs: <folder>/expected/<name>.out (standard output) and, for runs with a JSON
+# output, <folder>/expected/<file name of the JSON output>.
+# Runs are started in the order listed, two at a time, and each pair finishes before the next
+# starts.  crosscheck reads out/gkdv_full.json (written by cert_full) and crosscheck_prop4 reads
+# out/mm2000_prop4.json (written by prop4_full), so both cross-checks are listed after the first
+# pair.  The whole suite takes well under a minute, so quick and full run the same list.
+#
+# name             folder  expect  modes       json                                command
+# claims (i)-(iii) and claim (iv): the two certificates
+cert_full          cert    ok      quick,full  out/gkdv_full.json                  gkdv_cert.py
+prop4_full         cert    ok      quick,full  out/mm2000_prop4.json               mm2000_prop4.py
+# negative controls: each must exit nonzero with a certified reason
+ctl_mu0_1_5        cert    fail    quick,full  out/gkdv_p5_mu1_5.json              gkdv_cert.py --mu0 1/5
+ctl_drop_Q         cert    fail    quick,full  out/gkdv_p5_mu17_100_dropQ.json     gkdv_cert.py --drop Q
+ctl_drop_yLQ       cert    fail    quick,full  out/gkdv_p5_mu17_100_dropyLQ.json   gkdv_cert.py --drop yLQ
+ctl_p15_2          cert    fail    quick,full  out/gkdv_p15_2_mu0.json             gkdv_cert.py --p 15/2 --mu0 0
+ctl_prop4_c2_5     cert    fail    quick,full  out/mm2000_c2_5.json                mm2000_prop4.py --c 2/5
+# independent floating-point cross-checks (not part of the proof)
+crosscheck         cert    ok      quick,full  -                                   crosscheck.py
+crosscheck_prop4   cert    ok      quick,full  -                                   crosscheck_prop4.py

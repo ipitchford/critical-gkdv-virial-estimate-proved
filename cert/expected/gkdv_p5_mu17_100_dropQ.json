@@ -1,0 +1,33 @@
+{
+ "claim_ii": {
+  "even": {
+   "R": 30.0,
+   "constraint": "dropped",
+   "count": 1,
+   "negative_direction_ratio": "[-10.0000000000 +/- 1e-15]",
+   "zero_intervals": [
+    [
+     "0.680245646275",
+     "0.746253416874"
+    ]
+   ]
+  },
+  "odd": {
+   "F": "[-0.005665905715786 +/- 5.75e-16]",
+   "R": 30.0,
+   "Zbar": "[3.58e-11 +/- 3.90e-15]",
+   "c": "[1.7622840524982322 +/- 8.95e-17]",
+   "count": 1,
+   "tail": "[1.45e-16 +/- 8.85e-20]",
+   "zero_intervals": [
+    [
+     "2.067602864466",
+     "2.226430378855"
+    ]
+   ]
+  }
+ },
+ "fails": [
+  "[ii] even sector, constraint dropped: H_even has 1 eigenvalue(s) below mu0 = 17/100, so (Hv,v) >= mu0 ||v||^2 fails on that sector; certified negative direction v = Q (even, so v _|_ y Lambda Q): (Hv,v)/||v||^2 in [-10.0000000000 +/- 1e-15] (exact value -10) < 17/100"
+ ]
+}

@@ -1,0 +1,31 @@
+=== MM2000 Proposition 4 (claim (iv)): kappa = 1/10, i.e. B = (5/2) Ltilde1 >= 0 on {Q, y Lambda Q}^perp; arb prec 128 bits, Taylor order 26, R = 30
+  B = -(7/2) d^2 + 1 - 15(1 - T^2)(1 + 5yT); tail bound 60 e^(-4R)(1 + 5R), decreasing for R >= 1/20
+PASS identity (exact): L1 = H/2
+PASS identity (exact): Ltilde1 = L1 - L/10
+PASS identity (exact): B = (5/2) Ltilde1
+PASS identity (exact): B = (H - L/5)/(1 - 1/5)
+  [iv] even: u(.; 0) has 1 zero(s) on (0, 30] (at [0.679250, 0.745930]), V_B > 0 and u u' > 0 beyond: B_even has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [-0.194228506864092 +/- 2.46e-16] (f = Q) -> pos
+  [iv] odd: u(.; 0) has 1 zero(s) on (0, 30] (at [2.054235, 2.206919]), V_B > 0 and u u' > 0 beyond: B_odd has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [-0.101749039392822 +/- 7.23e-16] (f = y Lambda Q) -> pos
+PASS [iv] even: B >= 0 on even H^1 functions orthogonal to Q (PROOFS Lemma 4(a))
+PASS [iv] odd: B >= 0 on odd H^1 functions orthogonal to y Lambda Q (PROOFS Lemma 4(a))
+PASS [iv] both sectors: H_MM(w, w) >= (1/10)(Lw, w) for all w in H^1 with (w, Q) = (w, y(Q/2 + yQ_y)) = 0  (MM2000 Proposition 4)
+PASS control: (Q^3, Q) = int Q^4 = 3 (enclosures overlap)
+PASS control: Htilde(Q^3, Q^3) = -12 pi sqrt(3)/5 (enclosures overlap)
+PASS control: (Q^3,Q)^2 / Htilde(Q^3,Q^3) = -45/(12 pi sqrt(3)) (enclosures overlap)
+  (Q^3, Q) = [3.00000000000000 +/- 3e-19]; Htilde(Q^3, Q^3) = [-13.0593554224864 +/- 3.15e-14]; left side of (177) = [-0.689161119277240 +/- 6.19e-17]
+PASS (176): Htilde(Q^3, Q^3) = [-13.0593554224864 +/- 3.15e-14] < 0
+PASS (177): (Q^3,Q)^2/Htilde(Q^3,Q^3) = [-0.689161119277 +/- 2.41e-13] < (phi1, Q) = [-0.485571267160231 +/- 3.87e-16] < 0  (phi1 = Ltilde1^-1 Q)
+PASS (178): (phi2, y Lambda Q) = [-0.25437259848206 +/- 5.01e-15] < 0  (phi2 = Ltilde1^-1 y Lambda Q)
+PASS [iv] even: count(-11.586044995016) = 0, count(-11.586044994996) = 1: the negative eigenvalue of B_even lies in (-11.586044995016, -11.586044994996); Ltilde1 = (2/5) B: (-4.6344179980064, -4.6344179979984); H - L/5 = (4/5) B: (-9.2688359960128, -9.2688359959968)
+PASS [iv] odd: count(-1.166503702325) = 0, count(-1.166503702305) = 1: the negative eigenvalue of B_odd lies in (-1.166503702325, -1.166503702305); Ltilde1 = (2/5) B: (-0.46660148093, -0.466601480922); H - L/5 = (4/5) B: (-0.93320296186, -0.933202961844)
+--- sharp constant: kappa* = sup{kappa : H_MM(w,w) >= kappa (Lw,w) for all w in H^1, w _|_ Q, y Lambda Q}
+  [kappa=0.1664369768] even: u(.; 0) has 1 zero(s) on (0, 30] (at [0.746699, 0.816373]), V_B > 0 and u u' > 0 beyond: B_even has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [-0.184469435085139 +/- 4.45e-16] (f = Q) -> pos
+  [kappa=0.1664369768] odd: u(.; 0) has 1 zero(s) on (0, 30] (at [2.040607, 2.189173]), V_B > 0 and u u' > 0 beyond: B_odd has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [-1.7031e-11 +/- 8.42e-16] (f = y Lambda Q) -> pos
+PASS [kappa=0.1664369768] even: B >= 0 on even H^1 functions orthogonal to Q (PROOFS Lemma 4(a))
+PASS [kappa=0.1664369768] odd: B >= 0 on odd H^1 functions orthogonal to y Lambda Q (PROOFS Lemma 4(a))
+  [kappa=0.1664369769] even: u(.; 0) has 1 zero(s) on (0, 30] (at [0.746699, 0.816373]), V_B > 0 and u u' > 0 beyond: B_even has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [-0.184469435066737 +/- 3.12e-16] (f = Q) -> pos
+  [kappa=0.1664369769] odd: u(.; 0) has 1 zero(s) on (0, 30] (at [2.040607, 2.189173]), V_B > 0 and u u' > 0 beyond: B_odd has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [1.24942e-10 +/- 8.65e-16] (f = y Lambda Q) -> neg
+PASS [kappa=0.1664369769] odd: (B^-1 y Lambda Q, y Lambda Q) = [1.24942e-10 +/- 8.65e-16] > 0 with exactly one negative eigenvalue: an odd w _|_ y Lambda Q has H_MM(w, w) < 0.1664369769 (Lw, w) (PROOFS Lemma 4(b))
+PASS L_odd >= 0: N_odd(L; 10^-6) = 1 and L Q' = 0 exactly, so 0 is the lowest odd eigenvalue of L and (Lw, w) >= 0 for every odd w in H^1
+PASS sharp: Prop. 4 holds with kappa = 0.1664369768; with kappa = 0.1664369769 it fails along an odd w with (Lw, w) >= 0, hence for every kappa >= 0.1664369769; so 0.1664369768 <= kappa* < 0.1664369769 (MM2000 prints 1/10)
+RESULT: CERTIFIED (all checks pass)

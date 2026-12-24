@@ -1,0 +1,33 @@
+{
+ "check": {
+  "even": {
+   "F": "[-0.177555152350077723 +/- 2.53e-19]",
+   "c": "[-0.1167896588388798374 +/- 5.90e-20]",
+   "count": 1,
+   "tail": "[2.15e-20 +/- 4.47e-23]",
+   "verdict": "pos",
+   "zero_intervals": [
+    [
+     "0.747100440785",
+     "0.816218242050"
+    ]
+   ]
+  },
+  "odd": {
+   "F": "[0.04552944003870 +/- 5.56e-15]",
+   "c": "[1.120801572166211 +/- 2.42e-16]",
+   "count": 1,
+   "tail": "[3.12e-16 +/- 2.41e-19]",
+   "verdict": "neg",
+   "zero_intervals": [
+    [
+     "2.034423902630",
+     "2.181127378718"
+    ]
+   ]
+  }
+ },
+ "fails": [
+  "[kappa=1/5] odd: (B^-1 f, f) = [0.04552944003870 +/- 5.56e-15] > 0 with exactly one negative eigenvalue: by PROOFS Lemma 4(b) some odd w _|_ y Lambda Q (hence _|_ Q and y Lambda Q) has H_MM(w, w) < 1/5 (Lw, w)"
+ ]
+}

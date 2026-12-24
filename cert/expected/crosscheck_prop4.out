@@ -1,0 +1,10 @@
+independent float cross-check of claim (iv): Fourier collocation of B = (5/4)(H - L/5) on [-L, L), whole line
+  negative eigenvalues of B (L=40, N=2048): -11.5860449950 (even), -1.1665037023 (odd); next eigenvalue 1.0055 (>= 0)
+  phi1_Q               L=30,N=1024: -0.485571267160   L=40,N=2048: -0.485571267160   diff 8e-14
+  phi2_yLQ             L=30,N=1024: -0.254372598495   L=40,N=2048: -0.254372598490   diff 5e-12
+  Q3_Q                 L=30,N=1024:  3.000000000000   L=40,N=2048:  3.000000000000   diff 0e+00
+  Htilde_Q3_Q3         L=30,N=1024: -13.059355422485   L=40,N=2048: -13.059355422483   diff 2e-12
+  lhs_177              L=30,N=1024: -0.689161119277   L=40,N=2048: -0.689161119277   diff 9e-14
+  constrained_bottom   L=30,N=1024:  0.088989522965   L=40,N=2048:  0.088989522955   diff 1e-11
+  kappa_star           L=30,N=1024:  0.166436976826   L=40,N=2048:  0.166436976813   diff 1e-11
+  comparison with certified enclosures (out/mm2000_prop4.json): all agree to 1e-8

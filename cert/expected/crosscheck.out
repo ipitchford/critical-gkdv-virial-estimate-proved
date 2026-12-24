@@ -1,0 +1,11 @@
+independent float cross-check: Fourier collocation of H on [-L, L), whole line
+  negative eigenvalues (L=40, N=2048): -10.6201546973 (even), -0.8865167842 (odd); next eigenvalue 1.0047 (>= 0)
+  constrained_bottom   L=30,N=1024:  0.173782211379   L=40,N=2048:  0.173782211375   diff 4e-12
+  F_even_0             L=30,N=1024: -0.201743176535   L=40,N=2048: -0.201743176535   diff 1e-13
+  F_odd_0              L=30,N=1024: -0.278922701244   L=40,N=2048: -0.278922701247   diff 2e-12
+  F_even_0.17          L=30,N=1024: -0.193588785857   L=40,N=2048: -0.193588785857   diff 5e-14
+  F_odd_0.17           L=30,N=1024: -0.005665905725   L=40,N=2048: -0.005665905716   diff 9e-12
+  sup (1 - V) = 17.603459963 at y = 0.329239
+  Q: ||f||^2 = 2.720699046, ||f'||^2 = 1.360349523, ||Hf||^2 = 306.8712147, (Hf,f) = -27.206990464, ||P_perp Hf||^2 = 34.8013101
+  yLQ: ||f||^2 = 3.007659945, ||f'||^2 = 1.453117530, ||Hf||^2 = 57.8560288, (Hf,f) = 6.218169658, ||P_perp Hf||^2 = 45.0003088
+  comparison with certified enclosures (out/gkdv_full.json): all agree to 1e-8

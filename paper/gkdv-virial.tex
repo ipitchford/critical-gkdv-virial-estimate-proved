@@ -1,0 +1,1175 @@
+\documentclass[11pt,a4paper]{article}
+% Text: CC0-1.0.  Code in the accompanying bundle: MIT.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[final]{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HMM}{H_{\mathrm{MM}}}
+\newcommand{\Lt}{\widetilde{L}_1}
+\newcommand{\Ht}{\widetilde{H}}
+\newcommand{\yLQ}{y\Lambda Q}
+\newcommand{\ball}[2]{[#1\pm #2]}
+\newcommand{\ee}[1]{\cdot 10^{#1}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\Ran}{Ran}
+
+\title{A computer-assisted proof of the Martel--Merle virial estimate for the critical generalized KdV equation}
+\author{Anonymous}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the critical generalized Korteweg--de Vries equation $\partial_t u+\partial_x(\partial_x^2u+u^5)=0$, Martel and Merle (J.\ Math.\ Pures Appl.\ 2000, Proposition~4) stated a virial estimate: the quadratic form $-((Lw)_y,yw)$ is bounded below by $\frac1{10}(Lw,w)$ for functions $w$ orthogonal to the ground state $Q$ and to $y\Lambda Q$, where $L$ is the operator obtained by linearising around $Q$.
+Their proof reduces the estimate to two sign conditions on scalar products that involve the inverse of a Schr\"odinger operator, and these conditions were checked numerically.
+This paper proves the estimate as printed, together with the two numerical inequalities, and also the penalised form stated by Martel, Merle and Rapha\"el (Acta Math.\ 2014, Lemma~A.2).
+The proof is computer-assisted: every analytic step is proved in writing, and the finitely many numbers it requires are enclosed in ball arithmetic.
+All constants are explicit.
+The sharp constant in place of $\frac1{10}$ lies in $[0.1664369768,\,0.1664369769)$, the virial form is at least $\frac{17}{200}\|w\|^2$ on the same functions, and the penalised form holds with $\mu=\frac{29}{2000}$.
+The published proofs of the stability of the blow-up profile (Martel and Merle, Ann.\ of Math.\ 2002), of the blow-up dynamics near the soliton (Martel, Merle and Rapha\"el, Acta Math.\ 2014) and of a continuum of blow-up rates (Martel and Pilod, 2026), and of later results on multi-bubble, finite-point and infinite-point blow-up and on the instability of the soliton, use this inequality, which until now was supported only by numerical computation.
+For these proofs the numerical step is replaced by a proof; their other steps were not re-checked.
+The certificates, their reference outputs and a replay script accompany the paper.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The equation and the soliton}
+The critical generalized Korteweg--de Vries (gKdV) equation is
+\begin{equation}\label{eq:gkdv}
+  \partial_t u+\partial_x\bigl(\partial_x^2u+u^5\bigr)=0,\qquad u=u(t,x),\quad (t,x)\in\R\times\R .
+\end{equation}
+It is $L^2$-critical: if $u$ is a solution, so is $\lambda^{1/2}u(\lambda^3t,\lambda x)$, with the same $L^2$ norm.
+For every $c>0$ it has the solitons $u(t,x)=Q_c(x-ct)$, $Q_c(x)=c^{1/4}Q(c^{1/2}x)$, where
+\begin{equation}\label{eq:Q}
+  Q(y)=3^{1/4}\sech^{1/2}(2y),\qquad Q''-Q+Q^5=0,
+\end{equation}
+is the ground state.
+Write $\Lambda Q=\frac12Q+yQ'$ for the generator of the $L^2$ scaling, and
+\begin{equation}\label{eq:L}
+  L=-\partial_y^2+1-5Q^4
+\end{equation}
+for the operator obtained by linearising around $Q$; then $LQ'=0$ and $L(\Lambda Q)=-2Q$.
+The dynamics near $Q$ was described in a series of works of Martel and Merle \cite{MM00,Mer01,MM02annals,MM02jams,MM02duke} and, later, of Martel, Merle and Rapha\"el \cite{MMR14,MMR15} and others \cite{MMNR16,Lan16,MP26}.
+
+\subsection{The virial estimate of Martel and Merle}
+In \cite{MM00}, Martel and Merle proved a Liouville theorem for solutions of \eqref{eq:gkdv} that stay close to $Q$ (Theorem~1 there), the asymptotic stability of $Q$ in $H^1$ (Theorem~2) and a linear Liouville theorem (Theorem~3).
+For the linearised flow $\partial_t w=\partial_y(Lw)$ one has
+\[
+  \frac{d}{dt}\,\frac12\int yw^2=((Lw)_y,yw)=-\HMM(w,w),
+\]
+where $\HMM(w,w)=-((Lw)_y,yw)$ is the quadratic form of \cite[Lemma~12]{MM00}.
+The key estimate is \cite[Proposition~4]{MM00}: if $w\in H^1(\R)$ and $(w,Q)=(w,y\Lambda Q)=0$, then
+\begin{equation}\label{eq:prop4}
+  \HMM(w,w)\ge\tfrac1{10}(Lw,w).
+\end{equation}
+The proof in \cite[Appendix~C]{MM00} first shows by analytic arguments that the operator $\Lt$ of the form $\HMM-\frac1{10}(L\cdot,\cdot)$ has exactly two negative eigenvalues and trivial kernel (Lemmas~23--25 there).
+It then reduces \eqref{eq:prop4} to two sign conditions, inequality (177) in Lemma~26,
+\[
+  \frac{(Q^3,Q)^2}{(\Lt Q^3,Q^3)}<(\Lt^{-1}Q,Q)<0,
+\]
+and inequality (178) in Lemma~28, $(\Lt^{-1}y\Lambda Q,y\Lambda Q)<0$.
+Both are described there as checked numerically, with the approximate values $-0.689$, $-0.485$ and $-0.255$ \cite[pp.~380 and 414--416]{MM00}.
+Later works record the same point: Holmer and Roudenko \cite[p.~7]{HR26} and Farah, Holmer, Roudenko and Yang \cite[pp.~9 and~51]{FHRY25} note that the one-dimensional argument needed a numerically computed inverse and numerically checked signs of scalar products.
+
+The estimate has been used in two forms.
+Martel and Merle \cite[p.~249]{MM02annals} recall, as established in \cite{MM00}, that $\HMM$ is coercive in $H^1$ on the functions orthogonal to $Q$ and $y\Lambda Q$, with a reference to Proposition~4 of \cite{MM00} and its proof, together with a variant in which the orthogonality to $Q$ is replaced by a penalty term; their local virial relation \cite[Prop.~2]{MM02annals}, and with it the stability of the blow-up profile and the lower bound on the blow-up rate, rests on these.
+Martel, Merle and Rapha\"el state the penalised form as \cite[Lemma~A.2]{MMR14}, with a reference to \cite[Proposition~4]{MM00} and without a separate proof, and write that their proofs are self-contained except for the virial estimates \cite[p.~8]{MMR14}.
+
+For the Liouville theorem itself, Martel and Merle report another route: the proof of the linear Liouville property was simplified by Martel \cite{Mar06} and extended to every power $p>1$ \cite[p.~3]{MM08}, through a dual problem whose underlying linear operator is always nonnegative \cite[pp.~7 and~14]{MM08}.
+The abstract of \cite{Mar06} describes a simpler and more general proof of the classification result of \cite{MM00}.
+Proposition~4 and its penalised form, however, have continued to rest on the numerical computation of 2000, as far as the search described in Section~\ref{sec:related} found, and the published proofs of \cite[Theorems~1--2]{MM02annals}, \cite[Theorems~1.1--1.2]{MMR14} and \cite[Theorem~1.1]{MP26} use them, as do later results on multi-bubble, finite-point and infinite-point blow-up and on the instability of the soliton (Section~\ref{sec:consequences}).
+
+\subsection{Results}
+Theorem~\ref{thm:main} below proves the estimate in each of these forms, with explicit constants.
+Part~(iv) is Proposition~4 of \cite{MM00} exactly as printed, together with the inequalities (176)--(178) of its proof, and it gives the sharp constant in place of $\frac1{10}$: it lies in $[0.1664369768,0.1664369769)$.
+Part~(iii) is Lemma~A.2 of \cite{MMR14} as printed, with $\mu=\frac{29}{2000}$, and the coercivity in $H^1$, with the constant $\delta_1=\frac{510}{39547}$ in the normalisation of \cite{MM02annals}.
+Parts~(i) and (ii) give the spectral facts behind them and the sharp coercivity constant in $L^2$.
+The proof follows a route that does not use Lemmas~23--25 of \cite{MM00}: the number of negative eigenvalues is certified directly.
+Section~\ref{sec:consequences} lists the published results whose proofs use the estimate and states what Theorem~\ref{thm:main} supplies for each.
+
+\subsection{Related work}\label{sec:related}
+The nearest work is that of Holmer and Malik \cite{HM26}, who prove a constrained coercivity estimate for the dual virial identity of the gray solitons of the one-dimensional Gross--Pitaevskii equation by a half-line argument and an exact polynomial certificate; the equation and the estimate are different from those here.
+For the critical Zakharov--Kuznetsov equation in two dimensions, Bozgan, Ghoul, Masmoudi and Yang \cite{BGMY} certify the numerical inputs to their virial coercivity argument by interval arithmetic.
+For the mass-critical nonlinear Schr\"odinger equation, the spectral property of Merle and Rapha\"el was certified by ball arithmetic in dimensions $d\le10$, and shown to fail for $d\ge11$, in \cite{NLS26}.
+For the Zakharov--Kuznetsov equation, the numerically checked spectral hypotheses of works of C\^ote, Mu\~noz, Pilod and Simpson, of Holmer and Roudenko \cite{HR26} and of Farah, Holmer, Roudenko and Yang (among them \cite{FHRY25}), in two dimensions for the quadratic and cubic equations and in three dimensions for the quadratic one, were proved by ball arithmetic in \cite{ZK26}.
+As here, a numerical spectral step is replaced by a certified computation; the equations, the operators and the constraints are different.
+A search on 23 December 2026 of arXiv, OpenAlex and Zenodo, together with a screen of the 178 works that OpenAlex lists as citing \cite{MM00}, found no proof of Proposition~4 of \cite{MM00}, or of Lemma~A.2 of \cite{MMR14}, that avoids the numerical step; the record is in the bundle file \texttt{PRIOR\_ART\_SEARCH.md}.
+
+\subsection{Conventions}
+Functions are real-valued, $(f,g)=\int_\R fg$, $\|f\|^2=(f,f)$ and $|f|_{H^1}^2=\|f'\|^2+\|f\|^2$.
+For an operator $A$ with closed quadratic form $a$, $(Av,v)$ means $a(v)$ for $v$ in the form domain.
+A ball $[m\pm r]$ is the interval $[m-r,m+r]$; the printed centres are rounded, and the printed radii include the rounding.
+Every enclosure in this paper is rigorous; numbers written with $\approx$ are not.
+Page numbers for \cite{MM00} and \cite{MM02annals} are journal pages; for the other papers they refer to the arXiv versions named in the bibliography.
+
+\section{Statement}\label{sec:statement}
+
+Let
+\begin{equation}\label{eq:H}
+  H=-3\partial_y^2+V,\qquad V=1-5Q^4+20\,yQ'Q^3,
+\end{equation}
+so that $(Hv,v)=\int\bigl(3v_y^2+v^2-5Q^4v^2+20\,yQ'Q^3v^2\bigr)$ for $v\in H^1(\R)$.
+This is the operator of \cite[Lemma~A.2]{MMR14}.
+For $w\in H^1(\R)$ the form $\HMM(w,w)$ is read as the continuous quadratic form $\frac12(Hw,w)$, which equals $-((Lw)_y,yw)$ for Schwartz functions (Section~\ref{sec:proof-iv}).
+Let
+\[
+  \Lt=-\tfrac75\partial_y^2+\tfrac25-2Q^4+10\,yQ^3Q'
+\]
+be the operator of the form $\Ht=\HMM-\frac1{10}(L\cdot,\cdot)$, as in \cite[Appendix~C]{MM00}, and let $\varphi_1=\Lt^{-1}Q$ and $\varphi_2=\Lt^{-1}(y\Lambda Q)$.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[(i)]
+\item $\sigma_{\mathrm{ess}}(H)=[1,\infty)$.
+The operator $H$ has exactly two negative eigenvalues, both simple: an even one $\lambda_{\mathrm e}$ and an odd one $\lambda_{\mathrm o}$, with
+\begin{align*}
+  -10.620154697334&<\lambda_{\mathrm e}<-10.620154697314,\\
+  -0.886516784252&<\lambda_{\mathrm o}<-0.886516784232 .
+\end{align*}
+The number $0$ is not an eigenvalue of $H$.
+\item For every $v\in H^1(\R)$ with $(v,Q)=(v,y\Lambda Q)=0$,
+\[
+  (Hv,v)\ge\tfrac{17}{100}\|v\|^2 .
+\]
+The best constant $\mu_*=\inf\{(Hv,v)/\|v\|^2: v\ne0,\ v\perp Q,\,y\Lambda Q\}$ satisfies $0.1737822113\le\mu_*<0.1737822114$.
+\item For the same $v$,
+\[
+  (Hv,v)\ge\mu_1|v|_{H^1}^2,\qquad \mu_1=\tfrac{1020}{39547}.
+\]
+For every $v\in H^1(\R)$, with $\mu=\frac{29}{2000}$,
+\[
+  (Hv,v)\ge\mu|v|_{H^1}^2-\tfrac1\mu(v,y\Lambda Q)^2-\tfrac1\mu(v,Q)^2 .
+\]
+\item\begin{enumerate}[(a)]
+\item (Proposition~4 of \cite{MM00}, as printed.) For every $w\in H^1(\R)$ with $(w,Q)=(w,y\Lambda Q)=0$,
+\[
+  \HMM(w,w)\ge\tfrac1{10}(Lw,w).
+\]
+\item The numerical inequalities of \cite[Appendix~C]{MM00} hold:
+\begin{align*}
+  \text{(176)}\quad & \Ht(Q^3,Q^3)<0,\\
+  \text{(177)}\quad & (Q^3,Q)^2/\Ht(Q^3,Q^3)<(\varphi_1,Q)<0,\\
+  \text{(178)}\quad & (\varphi_2,y\Lambda Q)<0,
+\end{align*}
+with the enclosures of Table~\ref{tab:iv}.
+\item $\sigma_{\mathrm{ess}}(\Lt)=[\frac25,\infty)$, and $\Lt$ has exactly two negative eigenvalues, an even one $\lambda_1$ and an odd one $\lambda_2$, with
+\begin{align*}
+  -4.6344179980064&<\lambda_1<-4.6344179979984,\\
+  -0.46660148093&<\lambda_2<-0.466601480922 .
+\end{align*}
+The number $0$ is not an eigenvalue of $\Lt$.
+\item The sharp constant
+\[
+  \kappa_*=\sup\{\kappa:\ \HMM(w,w)\ge\kappa(Lw,w)\ \text{for all } w\in H^1(\R),\ w\perp Q,\,y\Lambda Q\}
+\]
+satisfies $0.1664369768\le\kappa_*<0.1664369769$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}\label{rem:rho}
+Since $\HMM=\frac12H$, part~(ii) gives $\HMM(w,w)\ge\frac{17}{200}\|w\|^2$ under the constraints of~(iv).
+This makes explicit the constant $\rho>0$ of the remark after \cite[Proposition~4]{MM00}, which states such a bound without a value; the sharp value is $\rho_*=\mu_*/2\in[0.08689110565,0.0868911057)$.
+\end{remark}
+
+\begin{remark}\label{rem:h1}
+Part~(iii) alone implies \eqref{eq:prop4} with $\frac1{10}$ replaced by $\frac{510}{39547}$.
+Indeed $(Lw,w)\le|w|_{H^1}^2$, so for $w\perp Q,y\Lambda Q$ with $(Lw,w)\ge0$,
+\[
+  \HMM(w,w)=\tfrac12(Hw,w)\ge\tfrac{\mu_1}2|w|_{H^1}^2\ge\tfrac{510}{39547}(Lw,w),
+\]
+and for $(Lw,w)<0$ the bound holds because $\HMM(w,w)\ge0$.
+This suffices for the use of Proposition~4 in \cite[Section~6]{MM00}, where only the positivity of the constant matters.
+In the normalisation of \cite[p.~249]{MM02annals}, where $H_\infty=\HMM$, it is the coercivity in $H^1$ with $\delta_1=\mu_1/2=\frac{510}{39547}$.
+\end{remark}
+
+\begin{remark}\label{rem:a2}
+\cite{MMR14} attributes Lemma~A.2 to \cite[Proposition~4]{MM00}.
+It is not literally that statement: its right side has the $H^1$ norm, and penalty terms replace the orthogonality conditions.
+It follows from Proposition~4 by standard arguments (an interpolation and a projection, as in Section~\ref{sec:proof-i-iii}), which \cite{MMR14} does not write out.
+Part~(iii) proves the printed form directly.
+\end{remark}
+
+\begin{remark}\label{rem:misprint}
+On p.~374 of \cite{MM00} the display of Lemma~12 ends with $=-(L_1w,w)$; the proof on p.~375 and Appendix~C use $+(L_1w,w)$, which is what the preceding expression gives.
+This does not affect Proposition~4.
+\end{remark}
+
+\section{Consequences for published results}\label{sec:consequences}
+
+This section records which published proofs use the estimate and in what form.
+The other steps of the cited proofs are analytic and were not re-checked here.
+Nothing below claims that the estimate could not be obtained in another way.
+The papers named below were examined in the versions named in the bibliography: their texts were searched, and each link of the chain was read; they were not read in full.
+The bundle file \texttt{DOWNSTREAM.md} gives the chain of each proof with page references, records how the papers were selected, and lists the papers screened and not selected; works not recorded there were not examined.
+
+Part~(iv) proves Proposition~4 of \cite{MM00} as printed, with (176)--(178), so the numerical step of \cite{MM00} is replaced by a proof; the other steps of \cite{MM00} were not re-checked.
+
+\subsection{Results whose published proofs use the estimate}\label{sec:cons-direct}
+In each item below, Theorem~\ref{thm:main} replaces the step of the published proof that rested on a floating-point computation.
+\begin{enumerate}[label=(C\arabic*),leftmargin=*,itemsep=0.6ex]
+\item\label{cons:annals} \emph{Stability of the blow-up profile} \cite{MM02annals}: Theorem~1 (stability of $Q$ as a blow-up profile, p.~237) and Theorem~2 (lower bound on the blow-up rate, p.~238), which follows from Theorem~1 (p.~240).
+The paper recalls the coercivity of $H_\infty=\HMM$ in $H^1$ on the functions orthogonal to $Q$ and $y\Lambda Q$, and a variant with a penalty term in $(\int\varepsilon Q)^2$ in place of the orthogonality to $Q$ (p.~249).
+Part~(iii) gives the first with $\delta_1=\frac{510}{39547}$ (Remark~\ref{rem:h1}); its penalised form gives the variant, $\HMM(\varepsilon,\varepsilon)\ge\frac\mu2|\varepsilon|_{H^1}^2-\frac1{2\mu}(\varepsilon,Q)^2$ for $\varepsilon\perp y\Lambda Q$.
+These enter the local virial relation, Proposition~2 (p.~248), whose proof in Appendix~A localises them; Proposition~2 gives inequality (43) (p.~259), which feeds Proposition~5 (p.~259) and so Theorem~1.
+The proof also uses Theorem~2 of \cite{MM00}, as Proposition~6 (p.~263).
+In \cite{MM00} that theorem rests on Proposition~4 through the linear Liouville theorem (item~(N1)), and part~(iv) supplies Proposition~4 there.
+The alternative route that Martel and Merle report \cite[p.~3]{MM08}, through the proof of the linear Liouville property by Martel \cite{Mar06}, is not needed for this.
+\item\label{cons:mmr} \emph{Blow-up near the soliton} \cite{MMR14}: Theorems~1.1 (i)--(iii) and~1.2.
+Lemma~A.2 (p.~63) gives the localised virial estimate, Lemma~3.4 (p.~27), by a localisation written out on pp.~63--64; Lemma~3.4 feeds Proposition~3.1 (p.~20), then Proposition~4.1 (p.~36) and Theorem~1.2, and Sections~5--6 give Theorem~1.1.
+The setting is $p=5$ with the orthogonality conditions $\varepsilon\perp Q,\Lambda Q,y\Lambda Q$.
+Part~(iii) proves Lemma~A.2 as printed.
+\item\label{cons:mp} \emph{Blow-up rates} \cite{MP26}: Theorem~1.1 (p.~5).
+Its Lemma~6.1 (p.~69) is Lemma~3.4 of \cite{MMR14}, cited as such; it feeds Propositions~6.1 and~5.1 and Lemma~6.3.
+Part~(iii) supplies it through Lemma~3.4 of \cite{MMR14}.
+\item\label{cons:mmr3} \emph{Exotic blow-up regimes} \cite{MMR3}: Theorem~1.1 (p.~3), in each regime it lists.
+Lemma~B.1 (p.~35), the localised virial estimate on $|y|<B/2$, is recalled from \cite{MMR14}, where it is Lemma~3.4.
+It enters the proof of the monotonicity formula, Lemma~3.3 (p.~19; proof on pp.~29--35), which closes the bootstrap of Proposition~3.1 (p.~16) and so gives Theorem~1.1 (p.~22).
+The setting is $p=5$ with $\varepsilon\perp Q,\Lambda Q,y\Lambda Q$.
+Part~(iii) supplies it through Lemma~3.4 of \cite{MMR14}.
+\item\label{cons:mpfin} \emph{Finite-point blow-up} \cite{MP24}: Theorem~1 (p.~4).
+Its Lemma~5.2 (p.~31) is Lemma~3.4 of \cite{MMR14}, cited as such and with a reference to \cite[Proposition~4]{MM00}.
+It enters the proof of Proposition~5.1 (p.~28), whose estimate closes the bootstrap of Proposition~4.1 through Lemma~5.4 (p.~37), and Section~6 gives Theorem~1.
+The setting is $p=5$ with $\varepsilon\perp Q,\Lambda Q,y\Lambda Q$.
+Part~(iii) supplies it through Lemma~3.4 of \cite{MMR14}.
+\item\label{cons:cm} \emph{Multi-bubble solutions} \cite{CM18}: Theorem~1.1 (p.~2).
+In the proof of its own Lemma~3.4(ii) (p.~49), Lemma~3.4 of \cite{MMR14} is applied to each rescaled bubble (p.~53), under the conditions (3.9) (p.~44).
+This gives (3.18), which closes the bootstrap of Proposition~3.2 (p.~44) and so gives Proposition~3.1 and Theorem~1.1 (p.~64).
+Part~(iii) supplies it through Lemma~3.4 of \cite{MMR14}.
+The construction also uses constants of the minimal-mass profile taken from \cite{MMR15} and \cite{CM17} (pp.~7--8); whether this use requires results of those papers that are not claimed here (items~(N2) and~(N4)) was not traced.
+\item\label{cons:dg} \emph{Instability of the soliton} \cite{DG22}: Theorem~1.7 (p.~4) and, through it, Theorem~1.5 (p.~3).
+In the proof of Theorem~1.7 (pp.~29--30), inequality (7.23), the coercivity of the virial form in $H^1$ on the functions orthogonal to $Q$ and $y\Lambda Q$, is taken from \cite{MM00}.
+Part~(iii) gives it with $\delta_1=\frac{510}{39547}$ (Remark~\ref{rem:h1}).
+The setting is $p=5$, without localisation.
+As printed, (7.16) defines the form as $\int y\varepsilon(L\varepsilon)_y$, which equals $-\HMM(\varepsilon,\varepsilon)$; this paper reads it as a sign slip and takes the form to be $\HMM$, for which (7.23) is the $H^1$ coercivity given by part~(iii).
+With this reading (7.21) still holds, because it comes from integrating (7.15) over $[0,T]$ and the other terms enter only through absolute values; the bundle file \texttt{DOWNSTREAM.md} gives the details.
+\item\label{cons:man} \emph{Infinite-point blow-up} \cite{Man26}: Theorem~I.1 (p.~3).
+Its Proposition~A.1 (p.~41) is stated with a reference to \cite[Proposition~4]{MM00}, in the penalised form of part~(iii), with the same operator and penalty terms.
+Appendix~A localises it to prove Lemma~IV.2 (p.~28), which enters the monotonicity formula, Proposition~IV.1 (p.~25), and the bootstrap that gives Theorem~I.1 (pp.~35 and~40).
+The setting is $p=5$ with $\varepsilon\perp Q,\Lambda Q,y\Lambda Q$.
+Part~(iii) proves Proposition~A.1 as stated there.
+\item\label{cons:mpflat} \emph{Flattening solitary waves} \cite{MP20}: Theorem~1.1 (p.~3), a special case of Theorem~5.2 (p.~51).
+Its Lemma~4.2 (p.~40), a localised virial estimate, is quoted from \cite[Lemma~3.5]{CM17}, whose proof applies \cite[Proposition~4]{MM00} in penalised form and writes out the localisation.
+Lemma~4.2 enters estimate (4.3) of Proposition~4.1 (p.~37), which closes the bootstrap of Proposition~5.1 (p.~48) and gives Theorem~5.2.
+Part~(iii) supplies the penalised form used in \cite[Lemma~3.5]{CM17}.
+\item\label{cons:man2} \emph{Slowly travelling infinite-point blow-up} \cite{Man26b}, a preprint: Theorem~I.1 (p.~3).
+Its Lemma~IV.4 (p.~23) is proved in Appendix~A of \cite{Man26} (item~(C8)).
+It enters Propositions~IV.1 and~IV.3 (pp.~20--22) and the bootstrap of Proposition~V.1 (p.~27), which gives Theorem~I.1 (p.~29).
+Part~(iii) supplies it through \cite{Man26}.
+\end{enumerate}
+
+\subsection{Results that need a further routine step}\label{sec:cons-routine}
+In each item below, Theorem~\ref{thm:main} supplies the input that the published proof takes from the estimate, but one routine step is written out neither in the cited paper nor here.
+\begin{enumerate}[label=(R\arabic*),leftmargin=*,itemsep=0.6ex]
+\item\label{cons:mmnr} \emph{Codimension one threshold manifold} \cite{MMNR16}: Theorem~1.5 (p.~3).
+It uses the estimate (3.27) (pp.~20--21), which is stated with references to \cite[Lemma~3.4]{MMR14} and \cite[Proposition~4]{MM00} and without proof.
+It has penalty terms $-\theta^{-1}(\tilde\eta,Q)^2-\theta^{-1}|(\tilde\eta,\vec\Lambda Q)|^2$, with $\vec\Lambda=(\Lambda,y\Lambda)$, and is localised to $|y|<B/3$.
+Part~(iii) implies the unlocalised inequality directly, with $\theta=\frac{29}{2000}$, since its penalty terms are among these.
+The step not written out is the localisation with the penalty terms kept, a routine adaptation of the argument of \cite[pp.~63--64]{MMR14}.
+\item\label{cons:lan} \emph{Slightly supercritical blow-up} \cite{Lan16}: Theorem~1.1 (p.~3), for $p\in(5,p^*)$.
+It uses Lemma~5.4 (p.~23), which cites Lemmas~3.4 and~A.2 of \cite{MMR14}.
+Part~(iii) supplies the input at $p=5$.
+The step not written out is the perturbation from $p=5$ to $p$ near $5$.
+No explicit constant is needed for it, since \cite{Lan16} does not quantify $p^*$.
+\item\label{cons:lan19} \emph{Saturated perturbation} \cite{Lan19}: Theorems~1.3 and~1.4 (pp.~5--6).
+Its Lemma~3.5 (p.~28) is Lemma~3.4 of \cite{MMR14}, cited as such; it gives (3.26) in the proof of the monotonicity formula, Proposition~3.1 (p.~23), on which Proposition~4.2 (p.~39) and so Theorem~1.3 rest, and Theorem~1.4 combines Theorem~1.3 with Theorem~1.1 of \cite{MMR14}.
+The paper works with the conditions $\varepsilon\perp Q_\omega,\Lambda Q_\omega,y\Lambda Q_\omega$, where $Q_\omega$ is the perturbed ground state.
+Part~(iii) supplies Lemma~3.4 of \cite{MMR14}, through Lemma~A.2.
+The step not written out is the passage from the conditions $\varepsilon\perp Q,\Lambda Q,y\Lambda Q$ of that lemma to these conditions.
+\item\label{cons:lan20} \emph{Continuation after blow-up} \cite{Lan20}: Theorem~1.8 (p.~6).
+It uses Proposition~3.1 and Lemma~4.1 of \cite{Lan19} (its Proposition~2.7 and Lemma~2.8, pp.~12--13) and Theorems~1.1--1.2 of \cite{MMR14}, and so inherits the step of item~(R3) that is not written out.
+\item\label{cons:lan17} \emph{Exactly $k$ blow-up points} \cite{Lan17}: Theorem~1.5 (p.~5), for $p$ slightly above $5$.
+It follows from Propositions~2.15 and~2.16 (pp.~21--22), whose bound (2.56) comes from Proposition~3.4 (p.~29); that proposition is proved as in \cite[Section~5]{Lan16}, so the item inherits the step of item~(R2) that is not written out.
+\end{enumerate}
+
+\subsection{Results not listed or not claimed}\label{sec:cons-not}
+\begin{enumerate}[label=(N\arabic*),leftmargin=*,itemsep=0.6ex]
+\item \cite{MM00}, Theorems~1--3, are not listed as new consequences.
+In \cite{MM00}, Proposition~4 is applied in Section~6 (p.~381) to prove Theorem~3; Theorem~3 implies Theorem~1 (p.~373), and Theorem~2 is derived from Theorem~1 (p.~345).
+Part~(iv) also completes this proof of Theorem~3, and with it the proofs of Theorems~1 and~2 given there; the other steps were not re-checked.
+They are not listed because Martel and Merle \cite[p.~3]{MM08} report a later proof of the linear Liouville property by Martel \cite{Mar06}, through a dual problem; the full text of \cite{Mar06} was not consulted.
+\item \cite{MMR15}, Theorems~1.3 and~1.4, are not claimed.
+They use the estimate through \cite{MMR14}, and directly through Lemma~3.4 of \cite{MMR14} (p.~35), but they also import results from Martel and Merle \cite{MM02duke}; Corollary~1.5 rests on a further hypothesis stated there.
+\item \cite{MM02duke} and \cite{MM02jams} were not checked: their full texts were not consulted, and they are not claimed as consequences.
+\item \cite{CM17}, Theorems~1.2 and~1.3, are not claimed.
+Their proofs use the penalised form through Lemma~3.5 (p.~27), whose proof applies \cite[Proposition~4]{MM00} and writes out the localisation; but as stated, for every minimal-mass blow-up solution, they also rest on the uniqueness result of \cite{MMR15}, which is applied on p.~47 and was not checked here (item~(N2)).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Published statements whose proofs use the estimate.}\label{tab:consequences}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
+\toprule
+Statement & Form used & Supplied here \\
+\midrule
+\cite{MM00}, Prop.~4, (176)--(178) & --- & proved, part (iv) \\
+\midrule
+(C1) \cite{MM02annals}, Thms.~1--2 & $H^1$ and penalised forms, Prop.~2 & numerical step replaced, parts (iii) and (iv) \\
+(C2) \cite{MMR14}, Thms.~1.1--1.2 & Lemma~A.2 via Lemma~3.4 & numerical step replaced, part (iii) \\
+(C3) \cite{MP26}, Thm.~1.1 & Lemma~3.4 of \cite{MMR14} & numerical step replaced, part (iii) \\
+(C4) \cite{MMR3}, Thm.~1.1 & Lemma~3.4 of \cite{MMR14} & numerical step replaced, part (iii) \\
+(C5) \cite{MP24}, Thm.~1 & Lemma~3.4 of \cite{MMR14} & numerical step replaced, part (iii) \\
+(C6) \cite{CM18}, Thm.~1.1 & Lemma~3.4 of \cite{MMR14}, per bubble & numerical step replaced, part (iii); profile constants not traced \\
+(C7) \cite{DG22}, Thms.~1.5 and 1.7 & $H^1$ form, (7.23) & numerical step replaced, part (iii); sign of (7.16) read as a slip \\
+(C8) \cite{Man26}, Thm.~I.1 & penalised form, Prop.~A.1 & numerical step replaced, part (iii) \\
+(C9) \cite{MP20}, Thm.~1.1 & Lemma~3.5 of \cite{CM17} & numerical step replaced, part (iii) \\
+(C10) \cite{Man26b}, Thm.~I.1 & Appendix~A of \cite{Man26} & numerical step replaced, part (iii) \\
+(R1) \cite{MMNR16}, Thm.~1.5 & (3.27), localised and penalised & unlocalised inequality; localisation not written out \\
+(R2) \cite{Lan16}, Thm.~1.1 & Lemmas~3.4 and A.2 of \cite{MMR14}, $p$ near 5 & input at $p=5$; perturbation not written out \\
+(R3) \cite{Lan19}, Thms.~1.3--1.4 & Lemma~3.4 of \cite{MMR14}, conditions on $Q_\omega$ & input for $Q$; change of conditions not written out \\
+(R4) \cite{Lan20}, Thm.~1.8 & through \cite{Lan19} & as (R3) \\
+(R5) \cite{Lan17}, Thm.~1.5 & through \cite[Section~5]{Lan16} & as (R2) \\
+\midrule
+(N1) \cite{MM00}, Thms.~1--3 & Prop.~4 in the 2000 proof & completed by part (iv); not listed: later proof by \cite{Mar06}, reported in \cite{MM08} \\
+(N2) \cite{MMR15}, Thms.~1.3--1.4 & \cite{MMR14} and \cite{MM02duke} & not claimed \\
+(N3) \cite{MM02duke}, \cite{MM02jams} & not known & not checked \\
+(N4) \cite{CM17}, Thms.~1.2--1.3 & penalised form, Lemma~3.5; uniqueness from \cite{MMR15} & not claimed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}\label{sec:method}
+
+The proof combines four standard facts with a finite computation.
+First, the potential $V$ is even and the constraint functions $Q$ and $y\Lambda Q$ are even and odd, so the problem splits into two parity sectors with one constraint each (Lemma~\ref{lem:parity}).
+In each sector the operator is unitarily equivalent to a Sturm--Liouville operator on the half-line, with a Neumann or a Dirichlet condition at $0$.
+Second, the number of eigenvalues of such an operator below an energy $E$ equals the number of zeros of the solution of the initial value problem at energy $E$, once the solution is shown to grow beyond a point $R$ where $V>E$ (Lemma~\ref{lem:count}).
+Third, if a self-adjoint operator $A$ has exactly one negative eigenvalue and $0\in\rho(A)$, then $A\ge0$ on the orthogonal complement of $f$ if $(A^{-1}f,f)<0$, and not if $(A^{-1}f,f)>0$ (Lemma~\ref{lem:weinstein}; Weinstein \cite{Wei85}).
+Fourth, $(A^{-1}f,f)$ is computed from the solution of a forced initial value problem on $[0,R]$, a constant fixed by decay at infinity, and an explicit tail bound (Lemmas~\ref{lem:cstar} and~\ref{lem:scalar}).
+
+The computation integrates these initial value problems on $[0,30]$ by a validated Taylor method in ball arithmetic \cite{NJC99,Joh17}, counts zeros rigorously, and evaluates the tail bounds.
+For~(iii) an interpolation with a lower bound for $V$ gives the $H^1$ form, and a projection argument gives the penalised form.
+For~(iv), $\HMM-\frac1{10}(L\cdot,\cdot)$ is a positive multiple of an operator $B=-\frac72\partial_y^2+V_B$ of the same type, so the same lemmas apply.
+
+\section{Proofs}\label{sec:proofs}
+
+\subsection{Exact model}
+Put $T=\tanh(2y)$.
+Then exactly $T'=2(1-T^2)$, $Q'=-TQ$ and $Q^4=3(1-T^2)$, so
+\[
+  V=1-15(1-T^2)(1+4yT),\qquad \Lambda Q=Q\bigl(\tfrac12-yT\bigr),\qquad y\Lambda Q=yQ\bigl(\tfrac12-yT\bigr).
+\]
+Write $f_1=Q$ (even) and $f_2=y\Lambda Q$ (odd).
+Every coefficient below is a polynomial in $(y,T,Q)$ with rational coefficients.
+The functions $T$ and $Q$ are never integrated as states of an ODE; with $E=e^{-4y}$ they are evaluated in closed form as Taylor series in ball arithmetic,
+\[
+  T=\frac{1-E}{1+E},\qquad Q=3^{1/4}\sqrt2\,e^{-y}(1+E)^{-1/2},
+\]
+which hold for all real $y$.
+
+For the control of Section~\ref{sec:controls} only, the analogue for the power $p$ is used: with $a=\frac{p-1}2$ and $k=\frac{p+1}2$, $Q_p=k^{1/(p-1)}\sech^{2/(p-1)}(ay)$, $T=\tanh(ay)$ and $V_p=1-pk(1-T^2)(1+2ayT)$, which equals $1-pQ_p^{p-1}+p(p-1)yQ_p'Q_p^{p-2}$.
+At $p=5$ this is $V$.
+For this analogue, Lemma~\ref{lem:tails} below holds with $\delta_V(R)=4pk\,e^{-2aR}(1+2aR)$, with $C_Q=k^{1/(p-1)}2^{2/(p-1)}$, with $f_2=yQ_p(\frac2{p-1}-yT)$, and with $R\ge\max(\frac2{p-1},2)$ in part~(c), by the same proof.
+
+\subsection{Parity reduction}
+
+\begin{lemma}\label{lem:parity}
+For $v\in H^1(\R)$ write $v=v_{\mathrm e}+v_{\mathrm o}$ with $v_{\mathrm e}$ even and $v_{\mathrm o}$ odd.
+Then $(Hv,v)=(Hv_{\mathrm e},v_{\mathrm e})+(Hv_{\mathrm o},v_{\mathrm o})$, $\|v\|^2=\|v_{\mathrm e}\|^2+\|v_{\mathrm o}\|^2$, $(v,Q)=(v_{\mathrm e},Q)$ and $(v,y\Lambda Q)=(v_{\mathrm o},y\Lambda Q)$.
+The map $Uw=\sqrt2\,w|_{(0,\infty)}$ is unitary from the even (odd) subspace of $L^2(\R)$ onto $L^2(0,\infty)$ and carries $H$ on that subspace to the half-line operator $A=-3\partial_y^2+V$ with the Neumann condition $u'(0)=0$ (the Dirichlet condition $u(0)=0$); the form domains are $H^1(0,\infty)$ and $H^1_0(0,\infty)$.
+For $E$ in the resolvent set and $f$ of the given parity,
+\begin{equation}\label{eq:halfline}
+  \bigl((H-E)^{-1}f,f\bigr)_{L^2(\R)}=2\int_0^\infty gf,\qquad (A-E)g=f|_{(0,\infty)} .
+\end{equation}
+Moreover $\sigma_{\mathrm{ess}}(H)=\sigma_{\mathrm{ess}}(A)=[1,\infty)$, and in each sector the eigenvalues below $1$ are simple.
+\end{lemma}
+
+\begin{proof}
+$V$ is even, so the cross terms of the form and of the inner product are integrals of odd functions and vanish; $Q$ is even and $y\Lambda Q$ is odd.
+$U$ is unitary and intertwines the operators, which gives \eqref{eq:halfline}.
+The function $V-1$ is bounded and tends to $0$ at infinity, since $|V-1|\le60e^{-4|y|}(1+4|y|)$; it is therefore relatively compact with respect to $-3\partial_y^2+1$, and Weyl's theorem \cite{Tes14} gives the essential spectrum.
+In each sector an eigenfunction solves the ODE with a fixed condition at $0$, which determines it up to a factor.
+\end{proof}
+
+For $E<1$, $N_s(E)$ denotes the number of eigenvalues of the sector operator in $(-\infty,E)$.
+By Lemma~\ref{lem:parity}, part~(ii) of the theorem is equivalent to the two statements $(Hw,w)\ge\mu_0\|w\|^2$ for even $w\perp Q$ and for odd $w\perp y\Lambda Q$, with $\mu_0=\frac{17}{100}$.
+
+\subsection{Tails}
+In this subsection $c_2=3$ for $H$; for the control operator $L$, $c_2=1$.
+
+\begin{lemma}\label{lem:tails}
+\begin{enumerate}[(a)]
+\item (Growth.) If $V-E>0$ on $[R,\infty)$ and $u$ solves $c_2u''=(V-E)u$ with $u(R)>0$ and $u'(R)>0$, then $u$ has no zero on $[R,\infty)$ and $u(y)\ge u(R)+u'(R)(y-R)$; in particular $u\notin L^2$.
+\item (Potential.) For $y\ge R>0$, $0\le1-V(y)\le60e^{-4y}(1+4y)$, so
+\[
+  \sup_{y\ge R}|1-V(y)|\le\delta_V(R):=60e^{-4R}(1+4R).
+\]
+For $L$, whose potential is $1-5Q^4$, the same holds with $\delta_L(R)=60e^{-4R}$.
+\item (Forcing.) With $C_Q=3^{1/4}\sqrt2$, for $y\ge R$: $|f_1(y)|\le\sigma e^{-\nu_f(y-R)}$ with $\sigma=C_Qe^{-R}$, $\nu_f=1$; and, for $R\ge2$, $|f_2(y)|\le\sigma e^{-\nu_f(y-R)}$ with $\sigma=C_QR^2e^{-R}$, $\nu_f=1-2/R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) While $u>0$, $u''>0$, so $u'\ge u'(R)>0$; hence $u$ never returns to $0$ and grows at least linearly.
+(b) $1-V=15\sech^2(2y)(1+4y\tanh2y)$, $5Q^4=15\sech^2(2y)$ and $\sech x\le2e^{-x}$; both bounds are decreasing in $y$.
+(c) $\sech x\le2e^{-x}$ gives $Q\le C_Qe^{-y}$.
+For $y\ge R\ge2$, $|f_2|=yQ|\frac12-yT|\le y^2Q$, and $(y/R)^2\le e^{2(y-R)/R}$.
+\end{proof}
+
+\subsection{Counting eigenvalues}
+
+\begin{lemma}\label{lem:count}
+Let $E<1$ and let $u$ solve $c_2u''=(V-E)u$ on $[0,\infty)$ with $u(0)=1$, $u'(0)=0$ (Neumann) or $u(0)=0$, $u'(0)=1$ (Dirichlet).
+Suppose that for some $R>0$, $V-E>0$ on $[R,\infty)$, $u(R)u'(R)>0$, and $u$ has exactly $k$ zeros in $(0,R]$.
+Then
+\begin{enumerate}[(a)]
+\item $u$ has no zero in $[R,\infty)$, and $E$ is not an eigenvalue of the sector operator;
+\item $N_s(E)=k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) follows from Lemma~\ref{lem:tails}(a): the solutions that satisfy the condition at $0$ are the multiples of $u$, and none is in $L^2$.
+
+(b) Let $a$ be the form of the sector operator.
+The zeros of a nontrivial solution are simple; let $0=z_0<z_1<\dots<z_k$ be the zeros, with $z_0=0$ included in both cases.
+
+\emph{At least $k$.} For $i=1,\dots,k$ put $\varphi_i=u\,\mathbf 1_{[z_{i-1},z_i]}$.
+Each $\varphi_i$ is in the form domain: it is continuous, vanishes at the cut points, and vanishes at $0$ in the Dirichlet case.
+Integration by parts on $[z_{i-1},z_i]$ gives $a(\varphi_i)=E\|\varphi_i\|^2$, the boundary terms vanishing because $u(z_i)=0$, and at $0$ because $u(0)=0$ or $u'(0)=0$.
+The supports are essentially disjoint, so $a(\varphi)=E\|\varphi\|^2$ on the $k$-dimensional space $F=\spn\{\varphi_i\}$.
+If $N_s(E)\le k-1$, some $\varphi\in F\setminus\{0\}$ is orthogonal to $\Ran\mathbf 1_{(-\infty,E)}(A)$; then $0=a(\varphi)-E\|\varphi\|^2=\int_{[E,\infty)}(\lambda-E)\,d\mu_\varphi(\lambda)$, so the spectral measure of $\varphi$ is concentrated at $E$ and $A\varphi=E\varphi$.
+But $\varphi\equiv0$ on $(z_k,\infty)$, so $\varphi\equiv0$ by uniqueness for the ODE, a contradiction.
+
+\emph{At most $k$.} If $N_s(E)\ge k+1$, the span $G$ of $k+1$ eigenfunctions with eigenvalues below $E$ satisfies $a(\varphi)<E\|\varphi\|^2$ on $G\setminus\{0\}$.
+Choose $\varphi\in G\setminus\{0\}$ with $\varphi(z_i)=0$ for $i=1,\dots,k$ ($k$ linear conditions).
+On each interval $(z_{i-1},z_i)$, and on $(z_k,Y)$, $u$ has no interior zero, and with $\psi=\varphi/u$ Picone's identity holds:
+\[
+  c_2|\varphi'|^2+(V-E)\varphi^2=c_2u^2|\psi'|^2+c_2\bigl(\varphi^2u'/u\bigr)' .
+\]
+At each $z_i$ with $i\ge1$, and at $0$ in the Dirichlet case, $\varphi$ vanishes, so $\varphi(y)^2\le|y-z|\int|\varphi'|^2$, while $|u(y)|\ge c|y-z|$ near the simple zero $z$; hence $\varphi^2u'/u\to0$.
+At $0$ in the Neumann case $u'(0)=0$.
+At $Y\ge R$, $uu'>0$ by Lemma~\ref{lem:tails}(a), so the boundary term is nonnegative.
+Summing over the intervals and letting $Y\to\infty$ gives $a(\varphi)-E\|\varphi\|^2\ge0$, a contradiction.
+\end{proof}
+
+\subsection{The Weinstein criterion}
+
+\begin{lemma}\label{lem:weinstein}
+Let $A$ be self-adjoint with form $a$, $0\in\rho(A)$, and $f$ in the Hilbert space.
+\begin{enumerate}[(a)]
+\item If $\dim\Ran\mathbf 1_{(-\infty,0)}(A)\le1$ and $(A^{-1}f,f)<0$, then $a(v)\ge0$ for every $v$ in the form domain with $(v,f)=0$.
+\item If $\dim\Ran\mathbf 1_{(-\infty,0)}(A)=1$ and $(A^{-1}f,f)>0$, then some $v\in D(A)$ with $(v,f)=0$ has $(Av,v)<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $h=A^{-1}f$.
+Then $a(h)=(f,A^{-1}f)<0$, and $a(v,h)=(v,f)=0$ for $v\perp f$.
+If $a(v)<0$, then $v$ and $h$ are independent, since $v=\lambda h$ would give $(v,f)=\lambda(A^{-1}f,f)\ne0$.
+So $a$ is negative definite on the two-dimensional space $\spn\{v,h\}$, which contains a nonzero element orthogonal to the one-dimensional space $\Ran\mathbf 1_{(-\infty,0)}(A)$, where $a\ge0$; a contradiction.
+
+(b) Let $Ae_1=\lambda_1e_1$ with $\lambda_1<0$ and $\|e_1\|=1$.
+Put $v=e_1-\alpha A^{-1}f$ with $\alpha=(e_1,f)/(A^{-1}f,f)$, so that $(v,f)=0$.
+Then $(Av,v)=\lambda_1-2\alpha(e_1,f)+\alpha^2(A^{-1}f,f)=\lambda_1-(e_1,f)^2/(A^{-1}f,f)<0$.
+\end{proof}
+
+The certificate applies Lemma~\ref{lem:weinstein} with $A$ the sector operator minus $E$, and $f=f_1$ (even) or $f=f_2$ (odd).
+The hypothesis $N_s(E)=1$ and the condition $0\in\rho(A)$ come from Lemma~\ref{lem:count}; the scalar $(A^{-1}f,f)$ is $F_s(E):=((H-E)^{-1}f,f)$, computed through \eqref{eq:halfline}.
+
+\subsection{The Weinstein scalar}
+Fix a sector, an energy $E<1$ that is not an eigenvalue, and the forcing $f$.
+Let $u$ be as in Lemma~\ref{lem:count}, let $w$ solve $c_2w''=(V-E)w-f$ with $w(0)=w'(0)=0$, and let $I_u(y)=\int_0^yuf$ and $I_w(y)=\int_0^ywf$.
+Let $g\in L^2(0,\infty)$ be the solution of $(A-E)g=f$, where $A$ is the sector operator.
+
+\emph{Regularity and decay of $g$.}
+Since $g\in D(A)$, it lies in the form domain, so $g\in H^1(0,\infty)$, and $c_2(g',\varphi')+((V-E)g,\varphi)=(f,\varphi)$ for every $\varphi$ in the form domain.
+Taking $\varphi\in C_c^\infty(0,\infty)$ shows that the distributional derivative of $c_2g'$ is $(V-E)g-f$.
+This function is continuous, because $V$, $f$ and $g\in H^1$ are, and it lies in $L^2$, because $V$ is bounded.
+Hence $g\in C^2[0,\infty)$, the equation $c_2g''=(V-E)g-f$ holds pointwise, and $g'\in H^1(0,\infty)$.
+Every $h\in H^1(0,\infty)$ tends to $0$ at infinity: $h(Y)^2-h(y)^2=2\int_y^Yhh'$ with $hh'\in L^1$, so $h^2$ has a limit at infinity, and the limit is $0$ because $h\in L^2$.
+Applied to $h=g$ and $h=g'$, this gives
+\begin{equation}\label{eq:gdecay}
+  g(y)\to0\quad\text{and}\quad g'(y)\to0\qquad(y\to\infty),
+\end{equation}
+and in particular $g$ is bounded.
+In the Dirichlet sector $g(0)=0$ because $g\in H^1_0(0,\infty)$.
+In the Neumann sector, integrating by parts in the form identity with $\varphi\in H^1(0,\infty)$ of compact support and $\varphi(0)=1$ leaves $c_2g'(0)=0$.
+So $g$ satisfies the condition at $0$, and $g=w+c^*u$ on $[0,\infty)$ for one number $c^*$ ($c^*=g(0)$ in the even sector and $c^*=g'(0)$ in the odd sector).
+Lemmas~\ref{lem:cstar} and~\ref{lem:scalar} use \eqref{eq:gdecay} and the boundedness of $g$, $f$ and $V$; the exponential decay of $f$ and $1-V$ enters through Lemma~\ref{lem:tails}.
+
+Fix $R$ and define
+\begin{gather*}
+  \kappa=\sqrt{(1-E)/c_2},\qquad \kappa_1^2=(1-E-\delta_V(R))/c_2>0,\qquad 0<\nu<\kappa_1,\ \nu\le\nu_f,\\
+  D=u'(R)+\kappa u(R)\ne0,\qquad P=w'(R)+\kappa w(R),\\
+  G_0=\frac{|wu'-w'u|(R)}{|D|},\qquad \rho=\frac{|u(R)|}{|D|},\qquad Z_f=\frac{\sigma}{c_2(\kappa+\nu_f)},\\
+  \varepsilon_V=\frac{\delta_V(R)}{c_2(\kappa+\nu)},\qquad S_\nu=\frac{\sigma}{c_2(\kappa_1^2-\nu^2)} .
+\end{gather*}
+The code uses $\nu=\kappa_1/2$.
+
+\begin{lemma}\label{lem:cstar}
+If $\varepsilon_V\rho<1$, then
+\[
+  c^*\in\frac{-P+[-\bar Z,\bar Z]}{D},\qquad \bar Z=\frac{Z_f+\varepsilon_V(G_0+S_\nu)}{1-\varepsilon_V\rho},
+\]
+and $|g(y)|\le\mathcal A\,e^{-\nu(y-R)}$ on $[R,\infty)$ with $\mathcal A=\max(|g(R)|,S_\nu)$.
+\end{lemma}
+
+\begin{proof}
+Let $z=g'+\kappa g$.
+Then $z'-\kappa z=g''-\kappa^2g=-((1-V)g+f)/c_2$, so $(ze^{-\kappa y})'=-e^{-\kappa y}((1-V)g+f)/c_2$.
+Integrate over $[R,Y]$ and let $Y\to\infty$: $z(Y)e^{-\kappa Y}\to0$, because $z\to0$ by \eqref{eq:gdecay} and $\kappa>0$, and the integral converges absolutely, because $(1-V)g+f$ is bounded.
+Hence
+\[
+  z(R)=\frac1{c_2}\int_R^\infty e^{-\kappa(s-R)}\bigl((1-V)g+f\bigr)\,ds .
+\]
+\emph{Comparison.} Let $\phi=\mathcal Ae^{-\nu(y-R)}$ and $\psi=\phi\mp g$.
+Since $V-E\ge c_2\kappa_1^2$ on $[R,\infty)$ and $|f|\le\sigma e^{-\nu(y-R)}$ there,
+\[
+  c_2\psi''-(V-E)\psi\le c_2(\nu^2-\kappa_1^2)\phi+|f|\le e^{-\nu(y-R)}\bigl(\sigma-c_2(\kappa_1^2-\nu^2)\mathcal A\bigr)\le0 .
+\]
+Also $\psi\in C^2$, $\psi(R)\ge0$ because $\mathcal A\ge|g(R)|$, and $\psi\to0$ at infinity by \eqref{eq:gdecay}.
+So if $\psi$ took a negative value on $(R,\infty)$, it would attain a negative minimum at an interior point $y_*$, where $0\le c_2\psi''(y_*)\le(V-E)\psi(y_*)<0$, which is impossible; hence $|g|\le\phi$.
+
+\emph{Bound on $z(R)$.} It follows that $|z(R)|\le Z_f+\varepsilon_V\mathcal A\le Z_f+\varepsilon_V(|g(R)|+S_\nu)$.
+From $g=w+c^*u$, $z(R)=P+c^*D$, so $c^*=(z(R)-P)/D$ and $g(R)=(wu'-w'u+u\,z(R))(R)/D$.
+Hence $|g(R)|\le G_0+\rho|z(R)|$, and solving for $|z(R)|$ gives $|z(R)|\le\bar Z$.
+\end{proof}
+
+\begin{lemma}\label{lem:scalar}
+\[
+  F_s(E)=2\bigl(I_w(R)+c^*I_u(R)+\tau\bigr),\qquad |\tau|\le\frac{\mathcal A\sigma}{\nu+\nu_f},
+\]
+where $\mathcal A$ is bounded using the enclosure of $c^*$.
+\end{lemma}
+
+\begin{proof}
+This follows from \eqref{eq:halfline}, from $g=w+c^*u$ on $[0,R]$, and from the bounds of Lemma~\ref{lem:cstar} for $|g|$ and of Lemma~\ref{lem:tails}(c) for $|f|$ on $[R,\infty)$.
+\end{proof}
+
+\subsection{Validated integration and zero counting}
+
+\begin{lemma}\label{lem:integration}
+Let $x=(u,u',w,w',I_u,I_w)$ solve the system of the previous subsection.
+For exact dyadic $t$ and $h>0$, and an enclosure of $x(t)$, the following procedure gives enclosures of $x(t+h)$ and of $x$ on $[t,t+h]$, valid for every initial value in the enclosure.
+\begin{enumerate}[1.]
+\item The Taylor coefficients $c_0,\dots,c_N$ of $x$ at $t$ ($N=26$) are computed by Picard iteration on Taylor series in ball arithmetic, with the closed-form series of $T$ and $Q$ recomputed at each step.
+\item A box $\mathcal B$ is accepted when $x(t)+[0,h]\,G([t,t+h],\mathcal B)\subseteq\mathcal B$ is verified, where $G$ is the right side of the system; then the Picard operator maps $C([t,t+h];\mathcal B)$ into itself and the solution stays in $\mathcal B$.
+\item The Lagrange remainder of each component, $c_{N+1}(\xi,x(\xi))h^{N+1}$ with $\xi\in[t,t+h]$, is enclosed by the coefficient $c_{N+1}$ computed with the time ball $[t,t+h]$ and the state ball $\mathcal B$; the enclosure over the step is $\sum_{j\le N}c_j[0,h]^j+c_{N+1}([t,t+h],\mathcal B)\,[0,h]^{N+1}$.
+\end{enumerate}
+On each step, with the step enclosures of $u$ and $u'$: if $u$ has a strict sign, the step has no zero; if $u'$ has a strict sign and $u$ has strict opposite signs at the ends, the step has exactly one zero, which is simple; if $u'$ has a strict sign and $u$ has the same strict sign at both ends, the step has no zero.
+In every other case the certificate stops with an error.
+\end{lemma}
+
+\begin{proof}
+\emph{Step~2.}
+Write the system as $x'=G(s,x)$.
+$G$ is affine in $x$, and its coefficients are polynomials in $(s,T(s),Q(s))$, hence continuous; so one can choose a Lipschitz bound $0<\ell<\infty$, with $|G(s,x)-G(s,\tilde x)|_\infty\le\ell|x-\tilde x|_\infty$ for $s\in[t,t+h]$ and all states $x,\tilde x$.
+(The quadratures of Lemma~\ref{lem:integrals} and of part~(iv) have $G$ independent of $x$; any $\ell>0$ is then a Lipschitz bound, and the argument below applies to them unchanged.)
+The ball-arithmetic enclosure $G([t,t+h],\mathcal B)$ contains $G(s,x)$ for every $s\in[t,t+h]$ and $x\in\mathcal B$.
+Fix $x_0$ in the enclosure of $x(t)$, and let $X$ be the set of continuous maps $[t,t+h]\to\mathcal B$ with the Bielecki norm $\|x\|_\beta=\max_se^{-\beta(s-t)}|x(s)|_\infty$, $\beta=2\ell$; $X$ is complete, because $\mathcal B$ is closed.
+Put $(Px)(s)=x_0+\int_t^sG(\sigma,x(\sigma))\,d\sigma$.
+For $x\in X$, each component of the integrand lies in the corresponding component of $G([t,t+h],\mathcal B)$, an interval, so the integral lies in $(s-t)\,G([t,t+h],\mathcal B)\subseteq[0,h]\,G([t,t+h],\mathcal B)$, and the verified inclusion gives $(Px)(s)\in\mathcal B$; thus $P$ maps $X$ into itself.
+For $x,\tilde x\in X$,
+\[
+  |(Px)(s)-(P\tilde x)(s)|_\infty\le\ell\int_t^se^{\beta(\sigma-t)}\,d\sigma\,\|x-\tilde x\|_\beta\le\frac\ell\beta e^{\beta(s-t)}\|x-\tilde x\|_\beta,
+\]
+so $\|Px-P\tilde x\|_\beta\le\frac12\|x-\tilde x\|_\beta$.
+By the contraction mapping theorem $P$ has a fixed point in $X$, which is a solution of $x'=G(s,x)$, $x(t)=x_0$, on $[t,t+h]$ with values in $\mathcal B$.
+Since $G$ is Lipschitz in $x$, this initial value problem has only one solution, so the solution from $x_0$ stays in $\mathcal B$ on $[t,t+h]$.
+
+\emph{Step~3} is the Lagrange form of the Taylor remainder, applied to each real component; the $(N+1)$-th coefficient at $\xi$ is a function of $(\xi,x(\xi))\in[t,t+h]\times\mathcal B$.
+The zero rules follow from monotonicity and the intermediate value theorem.
+In the Dirichlet sector the start $u(0)=0$ is excluded, since zeros are counted on $(0,R]$.
+\end{proof}
+
+At the end point $R$ the certificate verifies $1-E-\delta_V(R)>0$ and $u(R)u'(R)>0$, which are the hypotheses of Lemma~\ref{lem:count}.
+
+\subsection{The potential bound and explicit integrals}
+
+\begin{lemma}\label{lem:potential}
+$\sup_\R(1-V)\in[17.603459963,\,17.603460064]$.
+Hence $V\ge-M$ on $\R$ with $M=\frac{33207}{2000}$.
+\end{lemma}
+
+\begin{proof}
+An interval branch-and-bound on $[0,3]$ (100\,834 bisections) encloses the maximum; the upper bound used is the maximum of the upper bounds over all leaf boxes.
+Lemma~\ref{lem:tails}(b) covers $[3,\infty)$, with $\delta_V(3)<0.0049$, and $V$ is even.
+Then $\bar W=\frac{35207}{2000}\ge\sup(1-V)$ and $M=\bar W-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:integrals}
+For $f\in\{Q,\ y\Lambda Q,\ yQ\}$ the certificate encloses $\|f\|^2$, $\|f'\|^2$, $\|Hf\|^2$ and $(Hf,f)$ with the values in Table~\ref{tab:i-iii}.
+\end{lemma}
+
+\begin{proof}
+The integrals over $[0,30]$ are integrated as states of an ODE with the method of Lemma~\ref{lem:integration}.
+Each of $f$, $f'$ and $Hf$ is a polynomial in $(y,T,Q)$ with exactly one factor $Q$ in each monomial, so its absolute value is at most $Q\,b(y)$, where $b$ sums the absolute values of the coefficients, using $|T|\le1$ and $y\ge0$.
+The tail is therefore at most $C_Q^2e^{-2R}\sum_mb_mJ(m,2,R)$, where
+\[
+  J(m,\lambda,R)=\int_R^\infty y^me^{-\lambda(y-R)}\,dy=\sum_{l=0}^m\frac{m!}{(m-l)!}R^{m-l}\lambda^{-l-1}.
+\]
+The integrands are even, so the integral over $\R$ is twice the integral over $(0,\infty)$.
+\end{proof}
+
+\subsection{Proof of parts (i)--(iii)}\label{sec:proof-i-iii}
+
+\paragraph{Part (i).}
+The essential spectrum is given by Lemma~\ref{lem:parity}.
+At $E=0$ the certificate finds exactly one zero of $u$ on $(0,30]$ in each sector, with $V>0$ on $[30,\infty)$ and $uu'>0$ at $30$.
+By Lemma~\ref{lem:count}, $N_{\mathrm e}(0)=N_{\mathrm o}(0)=1$, and $0$ is not an eigenvalue.
+The eigenvalue brackets come from $N(E_{\mathrm{lo}})=0$ and $N(E_{\mathrm{hi}})=1$ at the rational bracket ends of the reference output, with $E_{\mathrm{lo}}$ not an eigenvalue by Lemma~\ref{lem:count}(a).
+The even and odd eigenfunctions are the even and odd extensions of the Neumann and Dirichlet solutions, and the two eigenvalues are simple and distinct.
+
+\paragraph{Part (ii).}
+At $E=\mu_0=\frac{17}{100}$, $N_{\mathrm e}=N_{\mathrm o}=1$ and $\mu_0$ is not an eigenvalue (Lemma~\ref{lem:count}).
+The certified scalars (Table~\ref{tab:i-iii}) are
+\[
+  F_{\mathrm e}(\mu_0)=((H-\mu_0)^{-1}Q,Q)<0,\qquad F_{\mathrm o}(\mu_0)=((H-\mu_0)^{-1}y\Lambda Q,y\Lambda Q)<0 .
+\]
+Lemma~\ref{lem:weinstein}(a) in each sector and Lemma~\ref{lem:parity} give $(Hv,v)\ge\mu_0\|v\|^2$ for $v\perp Q,y\Lambda Q$.
+
+\emph{Sharp bracket.} Let $a=0.1737822113$ and $b=0.1737822114$.
+The odd sector has $N=1$ at $a$ and at $b$, with $F_{\mathrm o}(a)<0$ and $F_{\mathrm o}(b)>0$; the even sector has $N=1$ at $b$ with $F_{\mathrm e}(b)<0$.
+Lemma~\ref{lem:weinstein}(a) gives $(Hw,w)\ge b\|w\|^2\ge a\|w\|^2$ for even $w\perp Q$ and $(Hw,w)\ge a\|w\|^2$ for odd $w\perp y\Lambda Q$, so $\mu_*\ge a$.
+Lemma~\ref{lem:weinstein}(b) at $b$ gives an odd $v\perp y\Lambda Q$ with $(Hv,v)<b\|v\|^2$; by parity $v\perp Q$, so $\mu_*<b$.
+
+\paragraph{Part (iii), $H^1$ form.}
+Let $w\perp Q,y\Lambda Q$ and $\vartheta\in[0,1]$.
+Since $(Hw,w)\ge3\|w'\|^2-M\|w\|^2$ (Lemma~\ref{lem:potential}) and $(Hw,w)\ge\mu_0\|w\|^2$,
+\[
+  (Hw,w)\ge\vartheta\bigl(3\|w'\|^2-M\|w\|^2\bigr)+(1-\vartheta)\mu_0\|w\|^2 .
+\]
+The choice $\vartheta=\mu_0/(3+\mu_0+M)$ makes both coefficients equal to $\mu_1=3\mu_0/(3+\mu_0+M)=\frac{1020}{39547}$.
+
+\paragraph{Part (iii), general $v$.}
+Write $v=w+z$ with $z=a_1f_1+a_2f_2$, $a_i=(v,f_i)/\|f_i\|^2$ and $w\perp f_1,f_2$.
+By parity, $(f_1,f_2)=(f_1',f_2')=(Hf_1,f_2)=0$; with $P^\perp$ the orthogonal projection onto $\{f_1,f_2\}^\perp$, $P^\perp Hf_1$ is even, $P^\perp Hf_2$ is odd, and $\|P^\perp Hf_i\|^2=\|Hf_i\|^2-(Hf_i,f_i)^2/\|f_i\|^2$.
+Fix $\varepsilon\in(0,\mu_0)$ and $\theta>0$.
+The interpolation above with $\mu_0-\varepsilon$ and $M+\varepsilon$ in place of $\mu_0$ and $M$ gives
+\[
+  (Hw,w)\ge m|w|_{H^1}^2+\varepsilon\|w\|^2,\qquad m=\frac{3(\mu_0-\varepsilon)}{3+\mu_0+M}.
+\]
+Now $(Hv,v)=(Hw,w)+2(w,P^\perp Hz)+(Hz,z)$ with $2|(w,P^\perp Hz)|\le\varepsilon\|w\|^2+\varepsilon^{-1}\|P^\perp Hz\|^2$, and $|w|_{H^1}^2\ge|v|_{H^1}^2/(1+\theta)-|z|_{H^1}^2/\theta$.
+By parity $|z|_{H^1}^2$, $(Hz,z)$ and $\|P^\perp Hz\|^2$ are diagonal in $(a_1,a_2)$.
+Together these give
+\[
+  (Hv,v)\ge\mu_2|v|_{H^1}^2-K_1(v,Q)^2-K_2(v,y\Lambda Q)^2,\qquad \mu_2=\frac m{1+\theta},
+\]
+\[
+  K_i=\frac{(m/\theta)|f_i|_{H^1}^2+\varepsilon^{-1}\|P^\perp Hf_i\|^2-(Hf_i,f_i)}{\|f_i\|^4}.
+\]
+With $\varepsilon=\frac{731}{10000}$ and $\theta=\frac{11}{1000}$: $m=\frac{2907}{197735}\approx0.0147015$, $\mu_2=\frac{193800}{13327339}\approx0.0145415$, and $K_1$, $K_2$ are enclosed in Table~\ref{tab:i-iii}.
+Since $\mu=\frac{29}{2000}\le\min(\mu_2,1/K_1,1/K_2)$, which is certified ($1/\mu\approx68.97$), Lemma~A.2 of \cite{MMR14} holds with $\mu=\frac{29}{2000}$.
+\qed
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Certified quantities for parts (i)--(iii). $F_s(E)=((H-E)^{-1}f_s,f_s)$ with $f_{\mathrm e}=Q$, $f_{\mathrm o}=y\Lambda Q$; $a=0.1737822113$, $b=0.1737822114$.}\label{tab:i-iii}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Enclosure \\
+\midrule
+$\lambda_{\mathrm e}$ & $(-10.620154697334,\ -10.620154697314)$ \\
+$\lambda_{\mathrm o}$ & $(-0.886516784252,\ -0.886516784232)$ \\
+$(H^{-1}Q,Q)$ & $\ball{-0.201743176535348}{2.0\ee{-16}}$ \\
+$(H^{-1}y\Lambda Q,y\Lambda Q)$ & $\ball{-0.278922701243274}{5.6\ee{-16}}$ \\
+$F_{\mathrm e}(17/100)$ & $\ball{-0.1935887858568937512}{7.1\ee{-20}}$ \\
+$F_{\mathrm o}(17/100)$ & $\ball{-0.005665905715786}{5.8\ee{-16}}$ \\
+$F_{\mathrm o}(a)$, $F_{\mathrm o}(b)$ & $\ball{-1.09929\ee{-10}}{6.3\ee{-16}}$, $\ball{3.9721\ee{-11}}{5.6\ee{-16}}$ \\
+$F_{\mathrm e}(b)$ & $\ball{-0.1933972162}{2.5\ee{-11}}$ \\
+$\sup(1-V)$ & $[17.603459963,\ 17.603460064]$ \\
+$\|Q\|^2$, $\|Q'\|^2$ & $2.72069904635133$, $1.36034952317566$ \\
+$\|HQ\|^2$, $(HQ,Q)$ & $306.871214696706$, $-27.2069904635133$ \\
+$\|y\Lambda Q\|^2$, $\|(y\Lambda Q)'\|^2$ & $3.00765994466029$, $1.45311753014368$ \\
+$\|H y\Lambda Q\|^2$, $(Hy\Lambda Q,y\Lambda Q)$ & $57.856028759928$, $6.21816965806646$ \\
+$\|yQ\|^2$, $(HyQ,yQ)$ & $1.67826395511929$, $-0.916890546169923$ \\
+$\|P^\perp HQ\|^2$, $\|P^\perp Hy\Lambda Q\|^2$ & $\ball{34.80131006}{1.6\ee{-9}}$, $\ball{45.00030883}{1.2\ee{-9}}$ \\
+$K_1$, $K_2$ & $\ball{68.72810731}{5\ee{-9}}$, $\ball{68.02362474}{3\ee{-9}}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.92\linewidth}{\footnotesize The integrals are printed as the centres of their enclosures, whose radii are at most $9\ee{-13}$; exactly, $\|Q\|^2=\sqrt3\pi/2$, $\|Q'\|^2=\|Q\|^2/2$ and $(HQ,Q)=-10\|Q\|^2$.}
+\end{table}
+
+\subsection{Proof of part (iv)}\label{sec:proof-iv}
+
+\paragraph{Operator identities.}
+For $w$ in the Schwartz class, integration by parts gives
+\begin{align*}
+  -((Lw)_y,yw)&=(Lw,w)+\int Lw\cdot yw_y\\
+  &=\tfrac32\|w_y\|^2+\tfrac12\|w\|^2-\tfrac52\int Q^4w^2+10\int yQ^3Q'w^2=(L_1w,w),
+\end{align*}
+with $L_1=-\frac32\partial_y^2+\frac12-\frac52Q^4+10\,yQ^3Q'$.
+The right side is continuous on $H^1$, since $yQ^3Q'$ is bounded, and this is how $\HMM$ is read on $H^1$.
+With $T=\tanh2y$, $Q^4=3(1-T^2)$ and $yQ^3Q'=-3yT(1-T^2)$, so the operators are as in Table~\ref{tab:ops}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The operators of part (iv).}\label{tab:ops}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Operator & Value \\
+\midrule
+$L$ & $-\partial_y^2+1-15(1-T^2)$ \\
+$L_1$ & $-\frac32\partial_y^2+\frac12-\frac{15}2(1-T^2)(1+4yT)=\frac12H$ \\
+$\Lt=L_1-\frac1{10}L$ & $-\frac75\partial_y^2+\frac25-2Q^4+10\,yQ^3Q'$ \\
+$B=\frac52\Lt=\frac54\bigl(H-\frac15L\bigr)$ & $-\frac72\partial_y^2+V_B$, \quad $V_B=1-15(1-T^2)(1+5yT)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certificate checks the identities $L_1=\frac12H$, $\Lt=L_1-\frac1{10}L$, $B=\frac52\Lt$ and $B=(H-\frac15L)/(1-\frac15)$ exactly, by comparing the coefficients of $\partial_y^2$ and the potentials as polynomials in $(y,T)$ with rational coefficients; since $y$ and $\tanh2y$ are algebraically independent, this is the identity of the functions.
+Hence, for $w\in H^1$,
+\begin{equation}\label{eq:B}
+  \HMM(w,w)-\tfrac1{10}(Lw,w)=(\Lt w,w)=\tfrac25\,b(w),\qquad b(w)=\tfrac72\|w_y\|^2+\int V_Bw^2,
+\end{equation}
+and \eqref{eq:prop4} is equivalent to $b(w)\ge0$ for every $w\in H^1$ with $w\perp Q,y\Lambda Q$.
+
+\paragraph{Other constants.}
+For $\kappa\ge0$ put $c=2\kappa<1$.
+Then $\HMM-\kappa L=\frac12(H-cL)=\frac{1-c}2B_c$, where
+\[
+  B_c=\frac{H-cL}{1-c}=-c_2\partial_y^2+V_c,\qquad c_2=\frac{3-c}{1-c},\qquad V_c=1-15(1-T^2)(1+\beta_cyT),\qquad \beta_c=\frac4{1-c}.
+\]
+So $B_{1/5}=B$, with $c_2=\frac72$ and $\beta=5$.
+Since $\frac{1-c}2>0$, the bound $\HMM\ge\kappa L$ on the constraint set is equivalent to $B_c\ge0$ there.
+
+\paragraph{Tail bound.}
+$V_c$ is even and continuous, and for $y\ge0$,
+\[
+  0\le1-V_c(y)=15\sech^2(2y)(1+\beta_cy\tanh2y)\le\phi_c(y):=60e^{-4y}(1+\beta_cy).
+\]
+Since $\phi_c'(y)=60e^{-4y}(\beta_c-4-4\beta_cy)$, $\phi_c$ decreases for $y>R_c:=(\beta_c-4)/(4\beta_c)$, and for every $R\ge0$
+\[
+  \sup_{y\ge R}|1-V_c(y)|\le\delta_c(R):=60e^{-4R'}(1+\beta_cR'),\qquad R'=\max(R,R_c).
+\]
+For $B$ this is $\delta(R)=60e^{-4R}(1+5R)$, decreasing for $R>\frac1{20}$, with $\delta(30)<7\ee{-49}$.
+The proofs of Lemmas~\ref{lem:parity}--\ref{lem:integration} and~\ref{lem:integrals} use only the equation $c_2u''=(V-E)u$ with some $c_2>0$, the facts that $V$ is even, bounded and continuous with $|1-V|\le\delta(R)$ on $[R,\infty)$, and the bounds of Lemma~\ref{lem:tails}(c) on $f_1$ and $f_2$, which are unchanged.
+They therefore hold for $B_c$ with $V=V_c$ and $\delta_V=\delta_c$; in particular $\sigma_{\mathrm{ess}}(B_c)=[1,\infty)$, and \eqref{eq:halfline} holds for $B_c$.
+
+\paragraph{Part (iv)(a).}
+At $E=0$ and $R=30$ the certificate finds exactly one zero of $u$ on $(0,30]$ in each sector, the even one in $[0.679,0.746]$ and the odd one in $[2.054,2.207]$, with $V_B>0$ on $[30,\infty)$ and $uu'>0$ at $30$.
+By Lemma~\ref{lem:count}, $N_{\mathrm e}(0)=N_{\mathrm o}(0)=1$ and $0$ is not an eigenvalue of $B$; since $0<1=\inf\sigma_{\mathrm{ess}}(B)$, $0\in\rho(B)$.
+Lemmas~\ref{lem:cstar} and~\ref{lem:scalar} give $(B^{-1}Q,Q)<0$ and $(B^{-1}y\Lambda Q,y\Lambda Q)<0$ (Table~\ref{tab:iv}).
+Lemma~\ref{lem:weinstein}(a) in each sector and Lemma~\ref{lem:parity} give $b(w)\ge0$ for $w\perp Q,y\Lambda Q$, which is Proposition~4 by \eqref{eq:B}.
+This route does not use Lemmas~23--25 of \cite{MM00}; the index of $\Lt$ is certified by the zero count.
+
+\paragraph{Part (iv)(b).}
+Since $0\in\rho(B)$, $\varphi_1=\Lt^{-1}Q=\frac52B^{-1}Q$ and $\varphi_2=\frac52B^{-1}(y\Lambda Q)$ exist, and $(\varphi_1,Q)=\frac52(B^{-1}Q,Q)$, $(\varphi_2,y\Lambda Q)=\frac52(B^{-1}y\Lambda Q,y\Lambda Q)$.
+The quantities $(Q^3,Q)=\int Q^4$ and $\Ht(Q^3,Q^3)=\frac25\bigl(\frac72\|(Q^3)'\|^2+\int V_BQ^6\bigr)$ are enclosed as in Lemma~\ref{lem:integrals}: every monomial of the integrands contains $Q$ exactly $k$ times ($k=4$ for $Q^4$ and $k=6$ for $\frac72\cdot9T^2Q^6+V_BQ^6$), so the tail beyond $R$ is at most $C_Q^ke^{-kR}\sum_mb_mJ(m,k,R)$.
+The enclosures (Table~\ref{tab:iv}) contain the closed forms $(Q^3,Q)=3$, $\Ht(Q^3,Q^3)=-\frac{12\pi\sqrt3}5$ and $(Q^3,Q)^2/\Ht(Q^3,Q^3)=-\frac{45}{12\pi\sqrt3}$, which the certificate checks as controls; (176)--(178) follow.
+The proof of~(a) needs only $(\varphi_1,Q)<0$ and $(\varphi_2,y\Lambda Q)<0$; the left inequality in (177) is the one that \cite[Lemma~27(i)]{MM00} uses for non-degeneracy on $\spn\{Q^3,\varphi_1\}$.
+
+\paragraph{Part (iv)(c).}
+The unforced counts are $N_{\mathrm e}=0$ at $-11.586044995016$ and $1$ at $-11.586044994996$, and $N_{\mathrm o}=0$ at $-1.166503702325$ and $1$ at $-1.166503702305$; the lower ends are not eigenvalues (Lemma~\ref{lem:count}(a)).
+With $N(0)=1$ in each sector, $B$ has exactly one even and one odd negative eigenvalue, in these intervals, and $\Lt=\frac25B$ has $\sigma_{\mathrm{ess}}(\Lt)=[\frac25,\infty)$ and the eigenvalues stated in the theorem.
+For $H-\frac15L=\frac45B$ they are in $(-9.2688359960128,-9.2688359959968)$ and $(-0.93320296186,-0.933202961844)$.
+
+\paragraph{Part (iv)(d).}
+Let $\kappa_{\mathrm{lo}}=0.1664369768$ and $\kappa_{\mathrm{hi}}=0.1664369769$.
+At $\kappa_{\mathrm{lo}}$ both sectors have $N=1$ at $E=0$ and $(B_c^{-1}Q,Q)<0$, $(B_c^{-1}y\Lambda Q,y\Lambda Q)<0$ (Table~\ref{tab:iv}); the argument of~(a) gives $\HMM\ge\kappa_{\mathrm{lo}}L$ on the constraint set, so $\kappa_*\ge\kappa_{\mathrm{lo}}$.
+At $\kappa_{\mathrm{hi}}$ the odd sector has $N=1$ and $(B_c^{-1}y\Lambda Q,y\Lambda Q)>0$, so Lemma~\ref{lem:weinstein}(b) gives an odd $w\perp y\Lambda Q$, hence $w\perp Q$, with $\HMM(w,w)<\kappa_{\mathrm{hi}}(Lw,w)$.
+The certificate finds $N_{\mathrm o}(L;10^{-6})=1$ (Lemma~\ref{lem:count} with $c_2=1$), and $LQ'=0$ with $Q'$ odd; so $0$ is the lowest odd eigenvalue of $L$ and $(Lw,w)\ge0$.
+Hence $\HMM(w,w)-\kappa(Lw,w)<0$ for every $\kappa\ge\kappa_{\mathrm{hi}}$.
+The set of admissible $\kappa$ is an intersection of closed half-lines, hence closed, and contains no $\kappa\ge\kappa_{\mathrm{hi}}$; so $\kappa_*<\kappa_{\mathrm{hi}}$.
+Thus $0.1664369768\le\kappa_*<0.1664369769$, about $1.66$ times the printed $\frac1{10}$.
+\qed
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Certified quantities for part (iv). $B_c$ is the operator of the constant $\kappa=c/2$; $B=B_{1/5}$.}\label{tab:iv}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Enclosure \\
+\midrule
+$(B^{-1}Q,Q)$ & $\ball{-0.194228506864092}{2.5\ee{-16}}$ \\
+$(B^{-1}y\Lambda Q,y\Lambda Q)$ & $\ball{-0.101749039392822}{7.3\ee{-16}}$ \\
+$(Q^3,Q)$ & $\ball{3.00000000000000}{3\ee{-19}}$ \\
+$\Ht(Q^3,Q^3)$, MM2000 (176) & $\ball{-13.0593554224864}{3.2\ee{-14}}$ \\
+$(Q^3,Q)^2/\Ht(Q^3,Q^3)$, left side of (177) & $\ball{-0.689161119277240}{6.2\ee{-17}}$ \\
+$(\varphi_1,Q)$, (177) & $\ball{-0.485571267160231}{3.9\ee{-16}}$ \\
+$(\varphi_2,y\Lambda Q)$, (178) & $\ball{-0.25437259848206}{5.1\ee{-15}}$ \\
+even eigenvalue of $B$ & $(-11.586044995016,\ -11.586044994996)$ \\
+odd eigenvalue of $B$ & $(-1.166503702325,\ -1.166503702305)$ \\
+at $\kappa_{\mathrm{lo}}$: $(B_c^{-1}Q,Q)$ & $\ball{-0.184469435085139}{4.5\ee{-16}}$ \\
+at $\kappa_{\mathrm{lo}}$: $(B_c^{-1}y\Lambda Q,y\Lambda Q)$ & $\ball{-1.7031\ee{-11}}{8.5\ee{-16}}$ \\
+at $\kappa_{\mathrm{hi}}$: $(B_c^{-1}y\Lambda Q,y\Lambda Q)$ & $\ball{1.24942\ee{-10}}{8.7\ee{-16}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The computation}\label{sec:computation}
+
+\paragraph{Arithmetic.}
+All certified quantities are computed in the midpoint-radius ball arithmetic of Arb \cite{Joh17}, part of FLINT \cite{FLINT}, through python-flint \cite{pyflint}, at 128 bits of working precision.
+Floating point is used only to choose step sizes, brackets and the free parameters ($\mu_0$, $\varepsilon$, $\theta$ and the bracket ends); each such choice is then checked in balls, so it affects efficiency and never validity.
+
+\paragraph{Integration.}
+The integrator follows the scheme of Lemma~\ref{lem:integration} \cite{NJC99} with Taylor order $26$, exact dyadic steps of length at most $1$, and a step-size heuristic that aims at a relative remainder of about $2^{-76}$.
+The a-priori box is inflated and retested at most twelve times; if it is still not accepted, the step is halved.
+The closed-form series of $T$ and $Q$ in $E=e^{-4y}$ are recomputed at each step, so $T$ and $Q$ carry no accumulated error.
+The forced passes and the integrals run to $R=30$; the unforced passes that bracket eigenvalues stop at the first mesh point where the hypotheses of Lemma~\ref{lem:count} are certified.
+
+\paragraph{The truncation guard.}
+A Taylor series created in python-flint at a smaller series length is silently truncated when it is multiplied at a larger length.
+During development this truncated the Taylor products of the integrator, and the enclosures were then unsound.
+The integrator now refuses any series known to fewer than $N+1$ terms, and the reference outputs were produced with this guard.
+
+\paragraph{Tails and the potential.}
+The tail bounds are those of Lemmas~\ref{lem:tails}, \ref{lem:cstar} and~\ref{lem:scalar}, evaluated in balls at $R=30$.
+For the scalars of part~(ii) the tail terms are at most $9.9\ee{-21}$ (even) and $1.5\ee{-16}$ (odd); these bounds are rounded upward from the certified values.
+The branch-and-bound of Lemma~\ref{lem:potential} uses a floating-point priority only to order the work; the certified bound is the maximum of the leaf upper bounds.
+
+\paragraph{What is computed and what is proved.}
+Table~\ref{tab:split} separates the steps proved in writing from those that the certificates compute.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Division of the proof between written argument and computation.}\label{tab:split}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Item & How it is established \\
+\midrule
+Essential spectrum, parity reduction, Lemmas~\ref{lem:tails}--\ref{lem:scalar}, \ref{lem:potential} and~\ref{lem:integrals} as statements; identities and tail bound of part~(iv) & written proofs (Section~\ref{sec:proofs}) \\
+Operator identities of Table~\ref{tab:ops} & exact rational polynomial arithmetic \\
+Zero counts and the hypotheses of Lemma~\ref{lem:count} at $R$ & ball arithmetic (Lemma~\ref{lem:integration}) \\
+Weinstein scalars and their signs & ball arithmetic (Lemmas~\ref{lem:cstar}--\ref{lem:scalar}) \\
+$\sup(1-V)\le\bar W$ & interval branch-and-bound \\
+Integrals, $K_1$, $K_2$, $(Q^3,Q)$, $\Ht(Q^3,Q^3)$ & ball arithmetic (Lemma~\ref{lem:integrals}) \\
+$\mu_1$, $m$, $\mu_2$ & exact rational formulas \\
+Choice of $\mu_0$, $\varepsilon$, $\theta$, brackets, $\kappa_{\mathrm{lo}}$, $\kappa_{\mathrm{hi}}$ & floating point, then checked in balls \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Controls}\label{sec:controls}
+
+Each certificate run includes positive controls, which must pass, and the replay script runs five negative controls, which must fail (exit status~1).
+Table~\ref{tab:controls} lists them with the observed results.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Controls. All observed results are certified enclosures.}\label{tab:controls}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{8.1cm}@{}}
+\toprule
+Control & Observed \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Positive controls (must pass)}} \\
+$\|Q\|^2=\sqrt3\pi/2$, $\|Q'\|^2=\|Q\|^2/2$, $(HQ,Q)=-10\|Q\|^2$ & enclosures overlap the exact values \\
+Closed-form series of $T$ and $Q$ against Arb's $\tanh$ and $\sech$ at $y=0.7$ and $30$ & enclosures overlap, with first derivatives \\
+$L$: counts at $-8\mp10^{-6}$ (even) and $0\mp10^{-6}$ (odd) & $0,1$ and $0,1$: the exact eigenvalues $-8$ ($Q^3$) and $0$ ($Q'$) are detected \\
+$L$: scalar machinery against $L^{-1}Q=-\frac12\Lambda Q$ & $(L^{-1}Q,Q)\in\ball{0}{3.4\ee{-20}}$; $g(0)$ overlaps $-3^{1/4}/4$ \\
+Part (iv): $(Q^3,Q)=3$, $\Ht(Q^3,Q^3)=-\frac{12\pi\sqrt3}5$, left side of (177) $=-\frac{45}{12\pi\sqrt3}$ & enclosures overlap the closed forms \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Negative controls (must fail)}} \\
+(a) $\mu_0=\frac15$ & $F_{\mathrm o}(\frac15)\in\ball{0.03897860065927}{3.2\ee{-15}}>0$ with $N_{\mathrm o}=1$: Lemma~\ref{lem:weinstein}(b) gives a violating odd direction \\
+(b) constraint $Q$ dropped & $v=Q\perp y\Lambda Q$ has $(Hv,v)/\|v\|^2\in\ball{-10.0000000000}{10^{-15}}$ \\
+(b) constraint $y\Lambda Q$ dropped & $v=yQ\perp Q$ has $(Hv,v)/\|v\|^2\in\ball{-0.546332740671}{1.5\ee{-13}}$ \\
+(c) $p=\frac{15}2$ analogue at $\mu_0=0$ & $F_{\mathrm e}\approx+0.0014289$ and $F_{\mathrm o}\approx+0.0124581$, both certified positive \\
+(d) part (iv) with $\kappa=\frac15$ in place of $\frac1{10}$ & $(B_c^{-1}y\Lambda Q,y\Lambda Q)\in\ball{0.04552944003870}{5.6\ee{-15}}>0$ with one odd negative eigenvalue: a violating odd direction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The negative controls show that the certificate detects a failure when the constant is too large, when either constraint is removed, and when the power is changed.
+Control~(c) uses the natural analogue of $H$ for $p=\frac{15}2$; it is a control only, not a published statement.
+In control~(d), $B_c=-\frac{13}3\partial_y^2+1-15(1-T^2)(1+\frac{20}3yT)$; its even sector passes, with $(B_c^{-1}Q,Q)\in\ball{-0.177555152350078}{2.8\ee{-16}}<0$.
+
+\section{Independent floating-point cross-checks}\label{sec:crosscheck}
+
+Two scripts, which are not part of the proof, recompute the main quantities by a different method: Fourier pseudo-spectral collocation of the whole-line operator on $[-\ell,\ell)$, with a symmetric matrix, no parity split and no shooting, at $(\ell,N)=(30,1024)$ and $(40,2048)$, using NumPy \cite{NumPy20} and SciPy \cite{SciPy20}.
+For $H$ the script computes the constrained bottom directly, as the lowest eigenvalue of $H$ compressed to $\{Q,y\Lambda Q\}^\perp$; it is about $0.173782211375$, inside the certified bracket.
+The eigenvalues ($-10.6201546973$ and $-0.8865167842$) and the Weinstein scalars agree with the certified enclosures to $10^{-8}$, and the two resolutions agree to about $10^{-11}$.
+The next eigenvalue of the discretised $H$ is about $1.0047$, which suggests that $H$ has no eigenvalue in $(0,1)$; this is not certified and is not used.
+
+For $B$ the second script reproduces the eigenvalues, $(\varphi_1,Q)$, $(\varphi_2,y\Lambda Q)$, $(Q^3,Q)$, $\Ht(Q^3,Q^3)$, the left side of (177) and $\kappa_*\approx0.16643697681$, all within $10^{-8}$ of the certified values.
+The bottom of $B$ compressed to $\{Q,y\Lambda Q\}^\perp$ is about $0.08899$, positive; this floating-point value is not certified.
+The approximate values printed in \cite{MM00}, $-0.485$, $-0.689$ and $-0.255$, agree with the certified enclosures to within one unit in the last printed digit.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item The proof relies on the correctness of Arb's ball arithmetic and of the code that implements the lemmas. There is no formal verification in a proof assistant.
+\item The constants are not optimised. The constant $\mu$ of part~(iii) is limited by the interpolation through the crude bound $V\ge-16.6$; the sharp coercivity constant is $\mu_*\approx0.17378$.
+\item Only the numerical step of the published proofs of Section~\ref{sec:consequences} is replaced. Their other steps are analytic and were not re-checked, the steps named in items (R1)--(R5) are not written out here, and the use of the profile constants in \cite{CM18} was not traced.
+\item The full texts of \cite{Mar06}, \cite{MM02jams} and \cite{MM02duke} were not consulted.
+\item The quantities reported only in floating point in Section~\ref{sec:crosscheck} are not certified.
+\end{itemize}
+
+\section*{Data and code availability}\label{sec:availability}
+The verification bundle \texttt{critical-gkdv-virial-estimate-proved} (version 0.1.0-candidate, doi:\href{https://doi.org/10.5281/zenodo.25586175}{10.5281/zenodo.25586175}; repository on GitHub\footnote{\url{https://github.com/ipitchford/critical-gkdv-virial-estimate-proved}}) contains the certificate code (folder \texttt{cert}), the two floating-point cross-checks, the reference outputs of every run, the written proofs in plain text (\texttt{PROOFS.md}), the report of results (\texttt{REPORT.md}), the dependency map of Section~\ref{sec:consequences} (\texttt{DOWNSTREAM.md}), the record of the prior-art search (\texttt{PRIOR\_ART\_SEARCH.md}), and a script \texttt{verify.sh} that re-runs the certificates and compares the results with the reference outputs: exit statuses and verdicts exactly, exact rationals and decimals exactly, ball enclosures and bracket intervals by overlap, and floating-point cross-check values to a declared tolerance.
+Both modes of \texttt{verify.sh}, \texttt{quick} and \texttt{full}, run all nine runs (the two certificates, the five negative controls and the two cross-checks), which take about 15~s on the reference machine.
+The reference machine is an arm64 desktop computer running macOS~27.3; the reference runs used CPython~3.13.5 and python-flint~0.9.0 (FLINT~3.6.0), and the cross-checks used NumPy~2.4.4 and SciPy~1.17.1.
+The same nine runs match the reference outputs under the declared comparison on Linux (Debian, CPython~3.13.18) on both x86-64 and arm64.
+
+\section*{Licence}
+The text of this paper is dedicated to the public domain under CC0-1.0. The code in the bundle is released under the MIT licence.
+
+% Bibliography generated by BibTeX (plainnat) from refs.bib and embedded here.
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anonymous(2026{\natexlab{a}})]{NLS26}
+Anonymous.
+\newblock The {M}erle--{R}apha{\"e}l spectral property for mass-critical {NLS} holds exactly in dimensions $d\le 10$.
+\newblock Evidence Press, Zenodo, 2026{\natexlab{a}}.
+\newblock doi: 10.5281/zenodo.25575538.
+
+\bibitem[Anonymous(2026{\natexlab{b}})]{ZK26}
+Anonymous.
+\newblock Removing the numerical hypotheses from {Z}akharov--{K}uznetsov soliton stability and blow-up.
+\newblock Evidence Press, Zenodo, 2026{\natexlab{b}}.
+\newblock doi: 10.5281/zenodo.25582486.
+
+\bibitem[Bozgan et~al.(2024)Bozgan, Ghoul, Masmoudi, and Yang]{BGMY}
+Francisc Bozgan, Tej-Eddine Ghoul, Nader Masmoudi, and Kai Yang.
+\newblock Blow-up dynamics for the {$L^2$} critical case of the {2D} {Z}akharov--{K}uznetsov equation.
+\newblock Preprint, 2024.
+\newblock arXiv:2406.06568 (v3 cited).
+
+\bibitem[Combet and Martel(2017)]{CM17}
+Vianney Combet and Yvan Martel.
+\newblock Sharp asymptotics for the minimal mass blow up solution of the critical g{KdV} equation.
+\newblock \emph{Bull. Sci. Math.}, 141\penalty0 (2):\penalty0 20--103, 2017.
+\newblock \doi{10.1016/j.bulsci.2017.01.001}.
+\newblock arXiv:1602.03519 (v1 cited).
+
+\bibitem[Combet and Martel(2018)]{CM18}
+Vianney Combet and Yvan Martel.
+\newblock Construction of multibubble solutions for the critical g{KdV} equation.
+\newblock \emph{SIAM J. Math. Anal.}, 50\penalty0 (4):\penalty0 3715--3790, 2018.
+\newblock \doi{10.1137/17m1140595}.
+\newblock arXiv:1706.09870 (v1 cited).
+
+\bibitem[Dodson and Gavrus(2022)]{DG22}
+Benjamin Dodson and Cristian Gavrus.
+\newblock Instability of the soliton for the focusing, mass-critical generalized {KdV} equation.
+\newblock \emph{Discrete Contin. Dyn. Syst.}, 42\penalty0 (4), 2022.
+\newblock \doi{10.3934/dcds.2021171}.
+\newblock arXiv:2012.00929 (v1 cited).
+
+\bibitem[Farah et~al.(2025)Farah, Holmer, Roudenko, and Yang]{FHRY25}
+Luiz~Gustavo Farah, Justin Holmer, Svetlana Roudenko, and Kai Yang.
+\newblock Blow-up in the {2D} cubic {Z}akharov--{K}uznetsov equation in finite or infinite time.
+\newblock \emph{Partial Differ. Equ. Appl.}, 6\penalty0 (6):\penalty0 Paper No. 53, 2025.
+\newblock \doi{10.1007/s42985-025-00358-7}.
+\newblock arXiv:1810.05121 (v2 cited).
+
+\bibitem[Harris et~al.(2020)Harris, Millman, van~der Walt, et~al.]{NumPy20}
+Charles~R. Harris, K.~Jarrod Millman, St{\'e}fan~J. van~der Walt, et~al.
+\newblock Array programming with {NumPy}.
+\newblock \emph{Nature}, 585\penalty0 (7825):\penalty0 357--362, 2020.
+\newblock \doi{10.1038/s41586-020-2649-2}.
+
+\bibitem[Holmer and Malik(2026)]{HM26}
+Justin Holmer and Numann Malik.
+\newblock Direct virial estimates and asymptotic stability of gray solitons.
+\newblock Preprint, 2026.
+\newblock arXiv:2611.40174 (v1 cited).
+
+\bibitem[Holmer and Roudenko(2026)]{HR26}
+Justin Holmer and Svetlana Roudenko.
+\newblock Spectral property for the {2D} {Z}akharov--{K}uznetsov equation.
+\newblock \emph{Theoret. and Math. Phys.}, 226\penalty0 (3):\penalty0 404--422, 2026.
+\newblock \doi{10.1134/S0040577926030037}.
+\newblock arXiv:2605.27341 (v1 cited).
+
+\bibitem[Johansson(2017)]{Joh17}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint-radius interval arithmetic.
+\newblock \emph{IEEE Trans. Comput.}, 66\penalty0 (8):\penalty0 1281--1292, 2017.
+\newblock \doi{10.1109/TC.2017.2690633}.
+
+\bibitem[Lan(2016)]{Lan16}
+Yang Lan.
+\newblock Stable self-similar blow-up dynamics for slightly {$L^2$}-supercritical generalized {KdV} equations.
+\newblock \emph{Comm. Math. Phys.}, 345\penalty0 (1):\penalty0 223--269, 2016.
+\newblock \doi{10.1007/s00220-016-2589-8}.
+\newblock arXiv:1503.02712 (v3 cited).
+
+\bibitem[Lan(2017)]{Lan17}
+Yang Lan.
+\newblock Blow-up solutions for {$L^2$} supercritical g{KdV} equations with exactly $k$ blow-up points.
+\newblock \emph{Nonlinearity}, 30\penalty0 (8):\penalty0 3203--3240, 2017.
+\newblock \doi{10.1088/1361-6544/aa7765}.
+\newblock arXiv:1602.08617 (v4 cited).
+
+\bibitem[Lan(2019)]{Lan19}
+Yang Lan.
+\newblock On asymptotic dynamics for {$L^2$} critical generalized {KdV} equations with a saturated perturbation.
+\newblock \emph{Anal. PDE}, 12\penalty0 (1):\penalty0 43--112, 2019.
+\newblock \doi{10.2140/apde.2019.12.43}.
+\newblock arXiv:1609.05146 (v3 cited).
+
+\bibitem[Lan(2020)]{Lan20}
+Yang Lan.
+\newblock On continuation properties after blow-up time for {$L^2$}-critical g{KdV} equations.
+\newblock \emph{Rev. Mat. Iberoam.}, 36\penalty0 (4):\penalty0 957--984, 2020.
+\newblock \doi{10.4171/rmi/1154}.
+\newblock arXiv:1709.09535 (v2 cited).
+
+\bibitem[Manatova(2026{\natexlab{a}})]{Man26}
+Nailya Manatova.
+\newblock Full range of infinite point blow-up exponents for the critical generalized {KdV} equation.
+\newblock \emph{Trans. Amer. Math. Soc.}, 2026{\natexlab{a}}.
+\newblock \doi{10.1090/tran/9914}.
+\newblock arXiv:2511.13538 (v2 cited).
+
+\bibitem[Manatova(2026{\natexlab{b}})]{Man26b}
+Nailya Manatova.
+\newblock Slowly travelling infinite point blow-up for the critical generalized {KdV} equation.
+\newblock Preprint, 2026{\natexlab{b}}.
+\newblock arXiv:2608.06585 (v2 cited).
+
+\bibitem[Martel(2006)]{Mar06}
+Yvan Martel.
+\newblock Linear problems related to asymptotic stability of solitons of the generalized {KdV} equations.
+\newblock \emph{SIAM J. Math. Anal.}, 38\penalty0 (3):\penalty0 759--781, 2006.
+\newblock \doi{10.1137/050637510}.
+
+\bibitem[Martel and Merle(2000)]{MM00}
+Yvan Martel and Frank Merle.
+\newblock A {L}iouville theorem for the critical generalized {K}orteweg--de {V}ries equation.
+\newblock \emph{J. Math. Pures Appl. (9)}, 79\penalty0 (4):\penalty0 339--425, 2000.
+\newblock \doi{10.1016/S0021-7824(00)00159-8}.
+
+\bibitem[Martel and Merle(2002{\natexlab{a}})]{MM02annals}
+Yvan Martel and Frank Merle.
+\newblock Stability of blow-up profile and lower bounds for blow-up rate for the critical generalized {KdV} equation.
+\newblock \emph{Ann. of Math. (2)}, 155\penalty0 (1):\penalty0 235--280, 2002{\natexlab{a}}.
+\newblock \doi{10.2307/3062156}.
+\newblock arXiv:math/0405229 (v1 cited; it reproduces the journal pagination).
+
+\bibitem[Martel and Merle(2002{\natexlab{b}})]{MM02duke}
+Yvan Martel and Frank Merle.
+\newblock Nonexistence of blow-up solution with minimal {$L^2$}-mass for the critical g{KdV} equation.
+\newblock \emph{Duke Math. J.}, 115\penalty0 (2):\penalty0 385--408, 2002{\natexlab{b}}.
+\newblock \doi{10.1215/S0012-7094-02-11526-9}.
+
+\bibitem[Martel and Merle(2002{\natexlab{c}})]{MM02jams}
+Yvan Martel and Frank Merle.
+\newblock Blow up in finite time and dynamics of blow up solutions for the {$L^2$}-critical generalized {KdV} equation.
+\newblock \emph{J. Amer. Math. Soc.}, 15\penalty0 (3):\penalty0 617--664, 2002{\natexlab{c}}.
+\newblock \doi{10.1090/S0894-0347-02-00392-2}.
+
+\bibitem[Martel and Merle(2008)]{MM08}
+Yvan Martel and Frank Merle.
+\newblock Asymptotic stability of solitons of the g{KdV} equations with general nonlinearity.
+\newblock \emph{Math. Ann.}, 341\penalty0 (2):\penalty0 391--427, 2008.
+\newblock \doi{10.1007/s00208-007-0194-z}.
+\newblock arXiv:0706.1174 (v2 cited).
+
+\bibitem[Martel and Pilod(2020)]{MP20}
+Yvan Martel and Didier Pilod.
+\newblock Full family of flattening solitary waves for the critical generalized {KdV} equation.
+\newblock \emph{Comm. Math. Phys.}, 378\penalty0 (2):\penalty0 1011--1080, 2020.
+\newblock \doi{10.1007/s00220-020-03815-z}.
+\newblock arXiv:1903.10756 (v1 cited).
+
+\bibitem[Martel and Pilod(2024)]{MP24}
+Yvan Martel and Didier Pilod.
+\newblock Finite point blowup for the critical generalized {K}orteweg--de {V}ries equation.
+\newblock \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.}, pages 371--425, 2024.
+\newblock \doi{10.2422/2036-2145.20211_009}.
+\newblock arXiv:2107.00268 (v1 cited).
+
+\bibitem[Martel and Pilod(2026)]{MP26}
+Yvan Martel and Didier Pilod.
+\newblock Continuum of finite point blowup rates for the critical generalized {K}orteweg--de {V}ries equation.
+\newblock Preprint, 2026.
+\newblock arXiv:2601.20801 (v1 cited).
+
+\bibitem[Martel et~al.(2014)Martel, Merle, and Rapha{\"e}l]{MMR14}
+Yvan Martel, Frank Merle, and Pierre Rapha{\"e}l.
+\newblock Blow up for the critical generalized {K}orteweg--de {V}ries equation. {I}: {D}ynamics near the soliton.
+\newblock \emph{Acta Math.}, 212\penalty0 (1):\penalty0 59--140, 2014.
+\newblock \doi{10.1007/s11511-014-0109-2}.
+\newblock arXiv:1204.4625 (v1 cited).
+
+\bibitem[Martel et~al.(2015{\natexlab{a}})Martel, Merle, and Rapha{\"e}l]{MMR15}
+Yvan Martel, Frank Merle, and Pierre Rapha{\"e}l.
+\newblock Blow up for the critical g{KdV} equation. {II}: {M}inimal mass dynamics.
+\newblock \emph{J. Eur. Math. Soc. (JEMS)}, 17\penalty0 (8):\penalty0 1855--1925, 2015{\natexlab{a}}.
+\newblock \doi{10.4171/JEMS/547}.
+\newblock arXiv:1204.4624 (v2 cited).
+
+\bibitem[Martel et~al.(2015{\natexlab{b}})Martel, Merle, and Rapha{\"e}l]{MMR3}
+Yvan Martel, Frank Merle, and Pierre Rapha{\"e}l.
+\newblock Blow up for the critical g{KdV} equation {III}: exotic regimes.
+\newblock \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.}, pages 575--631, 2015{\natexlab{b}}.
+\newblock \doi{10.2422/2036-2145.201209_004}.
+\newblock arXiv:1209.2510 (v1 cited).
+
+\bibitem[Martel et~al.(2016)Martel, Merle, Nakanishi, and Rapha{\"e}l]{MMNR16}
+Yvan Martel, Frank Merle, Kenji Nakanishi, and Pierre Rapha{\"e}l.
+\newblock Codimension one threshold manifold for the critical g{KdV} equation.
+\newblock \emph{Comm. Math. Phys.}, 342\penalty0 (3):\penalty0 1075--1106, 2016.
+\newblock \doi{10.1007/s00220-015-2509-3}.
+\newblock arXiv:1502.04594 (v1 cited).
+
+\bibitem[Merle(2001)]{Mer01}
+Frank Merle.
+\newblock Existence of blow-up solutions in the energy space for the critical generalized {KdV} equation.
+\newblock \emph{J. Amer. Math. Soc.}, 14\penalty0 (3):\penalty0 555--578, 2001.
+\newblock \doi{10.1090/S0894-0347-01-00369-1}.
+
+\bibitem[Nedialkov et~al.(1999)Nedialkov, Jackson, and Corliss]{NJC99}
+Nedialko~S. Nedialkov, Kenneth~R. Jackson, and George~F. Corliss.
+\newblock Validated solutions of initial value problems for ordinary differential equations.
+\newblock \emph{Appl. Math. Comput.}, 105\penalty0 (1):\penalty0 21--68, 1999.
+\newblock \doi{10.1016/S0096-3003(98)10083-8}.
+
+\bibitem[Teschl(2014)]{Tes14}
+Gerald Teschl.
+\newblock \emph{Mathematical Methods in Quantum Mechanics}, volume 157 of \emph{Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, second edition, 2014.
+\newblock \doi{10.1090/gsm/157}.
+
+\bibitem[{The FLINT team}(2026)]{FLINT}
+{The FLINT team}.
+\newblock {FLINT}: {F}ast {L}ibrary for {N}umber {T}heory.
+\newblock \url{https://flintlib.org}, 2026.
+\newblock Version 3.6.0 used.
+
+\bibitem[{The python-flint developers}(2026)]{pyflint}
+{The python-flint developers}.
+\newblock python-flint: {P}ython bindings for {FLINT}.
+\newblock \url{https://github.com/flintlib/python-flint}, 2026.
+\newblock Version 0.9.0 used.
+
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, et~al.]{SciPy20}
+Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, et~al.
+\newblock {SciPy} 1.0: fundamental algorithms for scientific computing in {P}ython.
+\newblock \emph{Nat. Methods}, 17\penalty0 (3):\penalty0 261--272, 2020.
+\newblock \doi{10.1038/s41592-019-0686-2}.
+
+\bibitem[Weinstein(1985)]{Wei85}
+Michael~I. Weinstein.
+\newblock Modulational stability of ground states of nonlinear {S}chr{\"o}dinger equations.
+\newblock \emph{SIAM J. Math. Anal.}, 16\penalty0 (3):\penalty0 472--491, 1985.
+\newblock \doi{10.1137/0516034}.
+
+\end{thebibliography}
+
+\end{document}

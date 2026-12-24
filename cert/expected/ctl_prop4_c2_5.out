@@ -1,0 +1,6 @@
+=== check of B_c >= 0 on {Q, y Lambda Q}^perp only: c = 2/5, i.e. kappa = 1/5 in MM2000 normalisation
+  [kappa=1/5] even: u(.; 0) has 1 zero(s) on (0, 30] (at [0.747100, 0.816219]), V_B > 0 and u u' > 0 beyond: B_even has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [-0.177555152350078 +/- 2.78e-16] (f = Q) -> pos
+  [kappa=1/5] odd: u(.; 0) has 1 zero(s) on (0, 30] (at [2.034423, 2.181128]), V_B > 0 and u u' > 0 beyond: B_odd has exactly 1 negative eigenvalue(s), 0 is not an eigenvalue; (B^-1 f, f) = [0.04552944003870 +/- 5.56e-15] (f = y Lambda Q) -> neg
+PASS [kappa=1/5] even: B >= 0 on even H^1 functions orthogonal to Q (PROOFS Lemma 4(a))
+FAIL [kappa=1/5] odd: (B^-1 f, f) = [0.04552944003870 +/- 5.56e-15] > 0 with exactly one negative eigenvalue: by PROOFS Lemma 4(b) some odd w _|_ y Lambda Q (hence _|_ Q and y Lambda Q) has H_MM(w, w) < 1/5 (Lw, w)
+RESULT: NOT CERTIFIED (1 failure(s)); first reason: [kappa=1/5] odd: (B^-1 f, f) = [0.04552944003870 +/- 5.56e-15] > 0 with exactly one negative eigenvalue: by PROOFS Lemma 4(b) some odd w _|_ y Lambda Q (hence _|_ Q and y Lambda Q) has H_MM(w, w) < 1/5 (Lw, w)
